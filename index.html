@@ -19,6 +19,8 @@
   header{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
   header .t{flex:1;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   header button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}
+  header #backBtn{font-size:40px;font-weight:700;line-height:1;padding:0 0 6px;width:54px;height:48px;border-radius:12px;background:rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center}
+  header #backBtn.hide{display:none}
   main{padding:12px 12px 110px;max-width:640px;margin:0 auto}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
   .big-btn{display:flex;align-items:center;gap:12px;width:100%;padding:18px 16px;margin-bottom:10px;border:0;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:18px;font-weight:600;text-align:left;color:var(--ink)}
@@ -71,16 +73,17 @@
   .prow{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:6px;color:var(--ink)}
   .center{text-align:center}
   .spin{position:fixed;inset:0;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;z-index:20;font-weight:700}
-  .lang button{padding:6px 8px}
-  .lang button.on{background:#fff;color:var(--pri)}
+  .lang{display:flex;background:rgba(255,255,255,.2);border-radius:999px;padding:2px;flex:none}
+  header .lang button{background:none;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;min-width:0}
+  header .lang button.on{background:#fff;color:var(--pri)}
   img.prev{max-width:100%;border-radius:10px;margin-top:8px}
 </style>
 </head>
 <body>
 <header>
-  <button id="backBtn" class="hide" onclick="go('home')">‹</button>
+  <button id="backBtn" class="hide" onclick="goBack()" aria-label="Back">‹</button>
   <div class="t" id="title">Yonny SM</div>
-  <span class="lang"><button data-l="en">EN</button><button data-l="zh">中</button><button data-l="my">မြန်</button></span>
+  <span class="lang"><button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="my">MY</button></span>
 </header>
 <main id="main"></main>
 <div class="bar hide" id="bar"><div class="in"><div class="cnt" id="barCnt"></div><button class="btn" id="barBtn"></button></div></div>
@@ -88,12 +91,12 @@
 <div id="pk" class="hide"></div>
 
 <script>
-const APP_VER='2026-11-27 n';
+const APP_VER='2026-12-03 d';
 // ---------------- i18n ----------------
 const T = {
-  en:{scanWhole:'Whole photo',scanNext:'Next',scanUse:'Use this',scanAdjust:'Adjust',scanCheck:'Check: is the page upright and the text clear?',scanNoEdge:'Paper edges not clear — whole photo kept. Drag the corners if you want to crop.',who:'Who are you?',pickName:'Pick your name',pin:'Store PIN',start:'Start',out:'Take out to kitchen',outS:'Tap items',paste:'Paste a list',pasteS:'Paste the list you wrote',recv:'Receive delivery',recvS:'Supplier delivery + DO photo',wo:'Write-off',woS:'Expired / damaged / thawed',count:'Stocktake',countS:'Weekly physical count',freq:'Frequent',all:'All',search:'Search item',review:'Review',submit:'Submit',items:'items',done:'Saved ✓',again:'Back to home',pasteHelp:'One item per line. Example:\nblack fish 3 ctn\nbasa 2 ctn 5 pkt\ncoke 2 ctn',read:'Read list',check:'Check the list',okL:'OK',unsureL:'Check',noneL:'Not found',choose:'— choose item —',remove:'Remove',qtyMissing:'No quantity written — check',reason:'Reason',expired:'Expired',damaged:'Damaged',thawed:'Thawed / spoiled',other:'Other',note:'Note',photo:'Take photo of DO / invoice',photoReq:'DO photo is required',openDel:'Deliveries waiting',noDel:'No orders loaded. Use “Receive without order”.',noOrder:'Receive without order',supplier:'Supplier',allRecv:'Confirm received',onHand:'In store',counted:'counted',notCounted:'Not counted yet',countHelp:'Count what is on the shelf. Only items you touch are saved.',errPin:'Wrong PIN',errStaff:'Pick your name first',errEmpty:'Nothing to save',err:'Error',change:'Change',confirmLines:'Tap ✓ Correct on each yellow line, and choose an item for each red line',mixed:'Unit does not match this item (e.g. box vs pack). Check the number.',pickItem:'Choose item',otherItem:'🔍 Other item…',pasteOut:'📦 Take out',pasteIn:'📥 Add into store',supOpt:'Supplier (optional)',photoOpt:'Photo of DO (optional)',close:'Close',cancel:'Cancel',confirmOk:'✓ Correct',scanLoading:'Finding the paper edges…',scanFound:'Edges found — drag a corner to adjust',scanManual:'Drag the 4 blue corners to the paper edges',scanAuto:'Auto',scanRotate:'Rotate',scanBW:'Scan look',scanDrop:'Remove',scanDone:'Done',scanTip:'Tip: you can also choose a scanned PDF (iPhone: Files → Scan Documents; Android: Google Drive → Scan).',pdfBig:'PDF too big (max 8 MB)',uploadOnly:'Upload document only (no stock)',uploadHelp:'For vegetable DOs etc. Saves the photo to Drive. Stock is not changed. Free.',upload:'Upload',optional:'optional',docType:'Document type',dt_DO:'DO',dt_INV:'Invoice',dt_ORDER:'Order',skipNotRec:'Not received (crossed out) — skipped',autoPowder:'Added automatically: 1 pack 辣子鸡调味粉 per box of 辣子鸡块',cachedRead:'read before — no charge',doTitle:'Delivery order / invoice',doHelp:'Take a photo or choose from gallery. Several pages are OK (max 4).',doPhoto:'Take photo / choose from gallery',addPage:'Add another page',readDoc:'Read document',reading:'Reading the document… (about 20–40 seconds)',docNo:'DO / invoice no.',pages:'page(s)',dupWarn:'This document number was already received',skipped:'Not storeroom stock — skipped',include:'＋ Include anyway',noKey:'AI reader is not set up yet (API key missing). Tell Aldric.',aiFail:'Could not read the document. Try a clearer photo, or use Receive without order.',noUnit:'No unit written — counted as packs. Check.'},
-  zh:{scanWhole:'整张',scanNext:'下一步',scanUse:'用这张',scanAdjust:'调整',scanCheck:'检查：页面是否正、字是否清楚？',scanNoEdge:'找不到清楚的纸边 — 已保留整张照片。要裁剪可拖动角落。',who:'你是谁？',pickName:'选择名字',pin:'店铺密码',start:'开始',out:'领货到厨房',outS:'点选物品',paste:'粘贴清单',pasteS:'粘贴你写好的清单',recv:'收货',recvS:'供应商送货 + 拍送货单',wo:'报损',woS:'过期 / 损坏 / 解冻',count:'盘点',countS:'每周实物盘点',freq:'常用',all:'全部',search:'搜索物品',review:'核对',submit:'提交',items:'项',done:'已保存 ✓',again:'回到首页',pasteHelp:'一行一个物品，例如：\n黑鱼片 3箱\n巴沙 2箱 5包\ncoke 2 ctn',read:'读取清单',check:'核对清单',okL:'正确',unsureL:'请确认',noneL:'找不到',choose:'— 选择物品 —',remove:'删除',qtyMissing:'没写数量 — 请确认',reason:'原因',expired:'过期',damaged:'损坏',thawed:'解冻 / 变质',other:'其他',note:'备注',photo:'拍送货单 / 发票',photoReq:'必须拍送货单',openDel:'待收货',noDel:'没有订单。请用“无订单收货”。',noOrder:'无订单收货',supplier:'供应商',allRecv:'确认收货',onHand:'库存',counted:'已点',notCounted:'未点',countHelp:'按货架实际数量点。只保存你点过的物品。',errPin:'密码错误',errStaff:'请先选名字',errEmpty:'没有可保存的内容',err:'错误',change:'更换',confirmLines:'请在每个黄色行按 ✓ 确认正确，红色行请选择物品',mixed:'单位和此物品不符（箱/包），请确认数量',pickItem:'选择物品',otherItem:'🔍 其他物品…',pasteOut:'📦 出库（领货）',pasteIn:'📥 入库（进货）',supOpt:'供应商（可不填）',photoOpt:'送货单照片（可不拍）',close:'关闭',cancel:'取消',confirmOk:'✓ 确认正确',scanLoading:'正在找单据边缘…',scanFound:'已找到边缘 — 可拖动角落调整',scanManual:'请把4个蓝色角拖到单据边缘',scanAuto:'自动',scanRotate:'旋转',scanBW:'扫描效果',scanDrop:'删除',scanDone:'完成',scanTip:'也可以选扫描的 PDF（iPhone：文件 → 扫描文稿；Android：Google Drive → 扫描）。',pdfBig:'PDF 太大（最多 8MB）',uploadOnly:'只上传单据（不入库）',uploadHelp:'例如菜的送货单。照片存到 Drive，不会改库存，不收费。',upload:'上传',optional:'可不填',docType:'单据类型',dt_DO:'送货单',dt_INV:'发票',dt_ORDER:'订单',skipNotRec:'没收货（已划掉）— 已跳过',autoPowder:'自动加入：每箱辣子鸡块附1包辣子鸡调味粉',cachedRead:'之前已读取 — 不收费',doTitle:'送货单 / 发票',doHelp:'拍照或从相册选择。可以多页（最多4页）。',doPhoto:'拍照 / 从相册选择',addPage:'再加一页',readDoc:'读取单据',reading:'正在读取单据…（约20–40秒）',docNo:'送货单 / 发票号码',pages:'页',dupWarn:'这张单据号码之前已经收过货',skipped:'不是仓库物品 — 已跳过',include:'＋ 仍然加入',noKey:'AI读取还没设置好（缺少API密钥），请通知Aldric。',aiFail:'读取失败。请拍清楚一点，或用“无订单收货”。',noUnit:'没写单位 — 已算作“包”，请确认'},
-  my:{scanWhole:'ပုံအပြည့်',scanNext:'ရှေ့ဆက်',scanUse:'ဤပုံသုံးမည်',scanAdjust:'ပြင်မည်',scanCheck:'စစ်ပါ: စာမျက်နှာ မတ်နေပြီး စာ ရှင်းလား?',scanNoEdge:'စာရွက်အစွန်း မရှင်း — ပုံအပြည့် ထားသည်။ ဖြတ်လိုပါက ထောင့်များကို ဆွဲပါ။',who:'သင်ဘယ်သူလဲ?',pickName:'နာမည်ရွေးပါ',pin:'ဆိုင် PIN',start:'စတင်',out:'မီးဖိုချောင်သို့ ထုတ်ယူ',outS:'ပစ္စည်းများကို နှိပ်ပါ',paste:'စာရင်း ကူးထည့်',pasteS:'ရေးထားသော စာရင်းကို ကူးထည့်ပါ',recv:'ပစ္စည်း လက်ခံ',recvS:'ပေးသွင်းသူ ပို့ဆောင် + DO ဓာတ်ပုံ',wo:'ပျက်စီး စာရင်းသွင်း',woS:'သက်တမ်းကုန် / ပျက် / အေးခဲပျော်',count:'စတော့ရေတွက်',countS:'အပတ်စဉ် ရေတွက်ခြင်း',freq:'အသုံးများ',all:'အားလုံး',search:'ပစ္စည်းရှာရန်',review:'စစ်ဆေး',submit:'တင်သွင်း',items:'ခု',done:'သိမ်းပြီး ✓',again:'ပင်မသို့',pasteHelp:'တစ်ကြောင်းလျှင် ပစ္စည်းတစ်ခု။ ဥပမာ:\nငါးမည်း ၃ သေတ္တာ\nကိုကာကိုလာ ၂ သေတ္တာ',read:'စာရင်းဖတ်',check:'စာရင်းစစ်ပါ',okL:'မှန်',unsureL:'စစ်ပါ',noneL:'မတွေ့',choose:'— ပစ္စည်းရွေးပါ —',remove:'ဖျက်',qtyMissing:'အရေအတွက် မရေးထား — စစ်ပါ',reason:'အကြောင်းရင်း',expired:'သက်တမ်းကုန်',damaged:'ပျက်စီး',thawed:'အေးခဲပျော် / ပုပ်',other:'အခြား',note:'မှတ်ချက်',photo:'DO / ငွေတောင်းခံလွှာ ဓာတ်ပုံရိုက်',photoReq:'DO ဓာတ်ပုံ လိုအပ်သည်',openDel:'လက်ခံရန် ကျန်',noDel:'အော်ဒါမရှိ။ “အော်ဒါမပါ လက်ခံ” ကိုသုံးပါ။',noOrder:'အော်ဒါမပါ လက်ခံ',supplier:'ပေးသွင်းသူ',allRecv:'လက်ခံကြောင်း အတည်ပြု',onHand:'လက်ကျန်',counted:'ရေပြီး',notCounted:'မရေရသေး',countHelp:'စင်ပေါ်ရှိသည့်အတိုင်း ရေပါ။ နှိပ်ထားသောပစ္စည်းများသာ သိမ်းမည်။',errPin:'PIN မှားသည်',errStaff:'နာမည်အရင်ရွေးပါ',errEmpty:'သိမ်းစရာမရှိ',err:'အမှား',change:'ပြောင်း',confirmLines:'အဝါစာကြောင်းတိုင်းတွင် ✓ နှိပ်ပါ၊ အနီစာကြောင်းအတွက် ပစ္စည်းရွေးပါ',mixed:'ယူနစ် မကိုက်ညီပါ (သေတ္တာ/ထုပ်)။ အရေအတွက် စစ်ပါ',pickItem:'ပစ္စည်းရွေးပါ',otherItem:'🔍 အခြားပစ္စည်း…',pasteOut:'📦 ထုတ်ယူ',pasteIn:'📥 စတိုထဲထည့်',supOpt:'ပေးသွင်းသူ (မဖြစ်မနေမဟုတ်)',photoOpt:'DO ဓာတ်ပုံ (မဖြစ်မနေမဟုတ်)',close:'ပိတ်',cancel:'မလုပ်တော့',confirmOk:'✓ မှန်ကန်သည်',scanLoading:'စာရွက်အစွန်းရှာနေသည်…',scanFound:'အစွန်းတွေ့ပြီ — ထောင့်ကိုဆွဲ၍ပြင်နိုင်သည်',scanManual:'အပြာထောင့် ၄ ခုကို စာရွက်အစွန်းသို့ ဆွဲပါ',scanAuto:'အလိုအလျောက်',scanRotate:'လှည့်',scanBW:'စကင်ပုံစံ',scanDrop:'ဖျက်',scanDone:'ပြီးပြီ',scanTip:'စကင်ဖတ်ထားသော PDF ကိုလည်း ရွေးနိုင်သည်။',pdfBig:'PDF အရွယ်အစားကြီးလွန်း (8MB အများဆုံး)',uploadOnly:'စာရွက်သာ တင်မည် (စတော့မပြောင်း)',uploadHelp:'ဟင်းသီးဟင်းရွက် DO စသည်။ ဓာတ်ပုံကို Drive တွင် သိမ်းမည်။ စတော့ မပြောင်းပါ။ အခမဲ့။',upload:'တင်မည်',optional:'မဖြစ်မနေမဟုတ်',docType:'စာရွက်အမျိုးအစား',dt_DO:'DO',dt_INV:'ငွေတောင်းခံလွှာ',dt_ORDER:'အော်ဒါ',skipNotRec:'မရရှိ (ဖျက်ထား) — ကျော်ထားသည်',autoPowder:'အလိုအလျောက်ထည့်: 辣子鸡块 တစ်သေတ္တာလျှင် 辣子鸡调味粉 ၁ ထုပ်',cachedRead:'ယခင်ဖတ်ပြီး — အခမဲ့',doTitle:'ပို့ဆောင်လွှာ / ငွေတောင်းခံလွှာ',doHelp:'ဓာတ်ပုံရိုက် သို့မဟုတ် ဓာတ်ပုံပြခန်းမှ ရွေးပါ။ စာမျက်နှာ အများဆုံး ၄ မျက်နှာ။',doPhoto:'ဓာတ်ပုံရိုက် / ပုံရွေး',addPage:'နောက်စာမျက်နှာ ထည့်',readDoc:'စာရွက်ဖတ်',reading:'စာရွက်ဖတ်နေသည်… (စက္ကန့် ၂၀–၄၀ ခန့်)',docNo:'DO / ငွေတောင်းခံလွှာ နံပါတ်',pages:'မျက်နှာ',dupWarn:'ဤစာရွက်နံပါတ်ကို လက်ခံပြီးဖြစ်သည်',skipped:'စတိုပစ္စည်းမဟုတ် — ကျော်ထားသည်',include:'＋ ထည့်မည်',noKey:'AI ဖတ်စနစ် မပြင်ဆင်ရသေး။ Aldric ကို ပြောပါ။',aiFail:'ဖတ်မရပါ။ ပိုရှင်းသောပုံ ရိုက်ပါ သို့မဟုတ် အော်ဒါမပါ လက်ခံ ကိုသုံးပါ။',noUnit:'ယူနစ် မရေးထား — ထုပ်အဖြစ် ရေထားသည်။ စစ်ပါ'}
+  en:{pcs:'pcs',pack:'pack',vegMissing:'{n} vege not counted yet. Submit anyway?',vegCounted:'counted',vegPacks:'Packs / pieces',vegSpoilHelp:'How much was thrown away (spoiled)?',vegSpoil:'Spoiled',vegZero:'None left',vegNot:'Not counted',vegNever:'Not counted yet',vegLast:'Last',vegeNone:'Vege list not set up yet. Manager: run setupVege in Apps Script.',vegeHelp:'For each vege, tap how many boxes are left. ¼ = a quarter box. Nothing left → tap 0.',vegeS:'Boxes left: S / M / L',vege:'Vege count (night)',uploadOnlyS:'e.g. vegetables. Photo saved to Drive only, stock not changed.',noOrderS:'Pick the items yourself. Adds to store stock.',back:'Back',loading:'Loading the app…',loadingSub:'First open can take 5–20 seconds. Please wait.',loadSlow:'Taking too long. Check the internet. If this opened inside WhatsApp, tap ⋮ → Open in Chrome (iPhone: open in Safari).',retry:'Try again',scanWhole:'Whole photo',scanNext:'Next',scanUse:'Use this',scanAdjust:'Adjust',scanCheck:'Check: is the page upright and the text clear?',scanNoEdge:'Paper edges not clear — whole photo kept. Drag the corners if you want to crop.',who:'Who are you?',pickName:'Pick your name',pin:'Store PIN',start:'Start',out:'Take out to kitchen',outS:'Tap items',paste:'Paste a list',pasteS:'Paste the list you wrote',recv:'Receive delivery',recvS:'Supplier delivery + DO photo',wo:'Write-off',woS:'Expired / damaged / thawed',count:'Stocktake',countS:'Weekly physical count',freq:'Frequent',all:'All',search:'Search item',review:'Review',submit:'Submit',items:'items',done:'Saved ✓',again:'Back to home',pasteHelp:'One item per line. Example:\nblack fish 3 ctn\nbasa 2 ctn 5 pkt\ncoke 2 ctn',read:'Read list',check:'Check the list',okL:'OK',unsureL:'Check',noneL:'Not found',choose:'— choose item —',remove:'Remove',qtyMissing:'No quantity written — check',reason:'Reason',expired:'Expired',damaged:'Damaged',thawed:'Thawed / spoiled',other:'Other',note:'Note',photo:'Take photo of DO / invoice',photoReq:'DO photo is required',openDel:'Deliveries waiting',noDel:'No orders loaded. Use “Receive without order”.',noOrder:'Manual receive (without DO / IV)',supplier:'Supplier',allRecv:'Confirm received',onHand:'In store',counted:'counted',notCounted:'Not counted yet',countHelp:'Count what is on the shelf. Only items you touch are saved.',errPin:'Wrong PIN',errStaff:'Pick your name first',errEmpty:'Nothing to save',err:'Error',change:'Change',confirmLines:'Tap ✓ Correct on each yellow line, and choose an item for each red line',mixed:'Unit does not match this item (e.g. box vs pack). Check the number.',pickItem:'Choose item',otherItem:'🔍 Other item…',pasteOut:'📦 Take out',pasteIn:'📥 Add into store',supOpt:'Supplier (optional)',photoOpt:'Photo of DO (optional)',close:'Close',cancel:'Cancel',confirmOk:'✓ Correct',scanLoading:'Finding the paper edges…',scanFound:'Edges found — drag a corner to adjust',scanManual:'Drag the 4 blue corners to the paper edges',scanAuto:'Auto',scanRotate:'Rotate',scanBW:'Scan look',scanDrop:'Remove',scanDone:'Done',scanTip:'Tip: you can also choose a scanned PDF (iPhone: Files → Scan Documents; Android: Google Drive → Scan).',pdfBig:'PDF too big (max 8 MB)',uploadOnly:'Delivery Order / Invoice (No stock count)',uploadHelp:'For vegetable DOs etc. Saves the photo to Drive. Stock is not changed. Free.',upload:'Upload',optional:'optional',docType:'Document type',dt_DO:'DO',dt_INV:'Invoice',dt_ORDER:'Order',skipNotRec:'Not received (crossed out) — skipped',autoPowder:'Added automatically: 1 pack 辣子鸡调味粉 per box of 辣子鸡块',cachedRead:'read before — no charge',doTitle:'Delivery Order / Invoice (To store)',doHelp:'Items are added to store stock. Take a photo or choose from gallery (max 4 pages).',doPhoto:'Take photo / choose from gallery',addPage:'Add another page',readDoc:'Read document',reading:'Reading the document… (about 20–40 seconds)',docNo:'DO / invoice no.',pages:'page(s)',dupWarn:'This document number was already received',skipped:'Not storeroom stock — skipped',include:'＋ Include anyway',noKey:'AI reader is not set up yet (API key missing). Tell Aldric.',aiFail:'Could not read the document. Try a clearer photo, or use Receive without order.',noUnit:'No unit written — counted as packs. Check.'},
+  zh:{pcs:'个',pack:'包',vegMissing:'还有 {n} 样没数。还是要提交吗？',vegCounted:'已数',vegPacks:'包装 / 个',vegSpoilHelp:'丢掉多少（坏掉）？',vegSpoil:'坏掉',vegZero:'没有了',vegNot:'未数',vegNever:'还没数过',vegLast:'上次',vegeNone:'菜单还没设置。请老板在 Apps Script 运行 setupVege。',vegeHelp:'每样菜按剩几盒。¼ = 四分之一盒。没有了就按 0。',vegeS:'剩下几盒（小/中/大）',vege:'菜盘点（晚上）',uploadOnlyS:'例如菜。只存照片到 Drive，不改库存。',noOrderS:'自己选货品和数量，会加进库存。',back:'返回',loading:'正在加载…',loadingSub:'第一次打开可能要 5–20 秒，请稍等。',loadSlow:'太久了。请检查网络。如果是在 WhatsApp 里打开，请按 ⋮ → 用 Chrome 打开（iPhone 用 Safari）。',retry:'重试',scanWhole:'整张',scanNext:'下一步',scanUse:'用这张',scanAdjust:'调整',scanCheck:'检查：页面是否正、字是否清楚？',scanNoEdge:'找不到清楚的纸边 — 已保留整张照片。要裁剪可拖动角落。',who:'你是谁？',pickName:'选择名字',pin:'店铺密码',start:'开始',out:'领货到厨房',outS:'点选物品',paste:'粘贴清单',pasteS:'粘贴你写好的清单',recv:'收货',recvS:'供应商送货 + 拍送货单',wo:'报损',woS:'过期 / 损坏 / 解冻',count:'盘点',countS:'每周实物盘点',freq:'常用',all:'全部',search:'搜索物品',review:'核对',submit:'提交',items:'项',done:'已保存 ✓',again:'回到首页',pasteHelp:'一行一个物品，例如：\n黑鱼片 3箱\n巴沙 2箱 5包\ncoke 2 ctn',read:'读取清单',check:'核对清单',okL:'正确',unsureL:'请确认',noneL:'找不到',choose:'— 选择物品 —',remove:'删除',qtyMissing:'没写数量 — 请确认',reason:'原因',expired:'过期',damaged:'损坏',thawed:'解冻 / 变质',other:'其他',note:'备注',photo:'拍送货单 / 发票',photoReq:'必须拍送货单',openDel:'待收货',noDel:'没有订单。请用“无订单收货”。',noOrder:'手动收货（没有送货单 / 发票）',supplier:'供应商',allRecv:'确认收货',onHand:'库存',counted:'已点',notCounted:'未点',countHelp:'按货架实际数量点。只保存你点过的物品。',errPin:'密码错误',errStaff:'请先选名字',errEmpty:'没有可保存的内容',err:'错误',change:'更换',confirmLines:'请在每个黄色行按 ✓ 确认正确，红色行请选择物品',mixed:'单位和此物品不符（箱/包），请确认数量',pickItem:'选择物品',otherItem:'🔍 其他物品…',pasteOut:'📦 出库（领货）',pasteIn:'📥 入库（进货）',supOpt:'供应商（可不填）',photoOpt:'送货单照片（可不拍）',close:'关闭',cancel:'取消',confirmOk:'✓ 确认正确',scanLoading:'正在找单据边缘…',scanFound:'已找到边缘 — 可拖动角落调整',scanManual:'请把4个蓝色角拖到单据边缘',scanAuto:'自动',scanRotate:'旋转',scanBW:'扫描效果',scanDrop:'删除',scanDone:'完成',scanTip:'也可以选扫描的 PDF（iPhone：文件 → 扫描文稿；Android：Google Drive → 扫描）。',pdfBig:'PDF 太大（最多 8MB）',uploadOnly:'送货单 / 发票（不入库）',uploadHelp:'例如菜的送货单。照片存到 Drive，不会改库存，不收费。',upload:'上传',optional:'可不填',docType:'单据类型',dt_DO:'送货单',dt_INV:'发票',dt_ORDER:'订单',skipNotRec:'没收货（已划掉）— 已跳过',autoPowder:'自动加入：每箱辣子鸡块附1包辣子鸡调味粉',cachedRead:'之前已读取 — 不收费',doTitle:'送货单 / 发票（入库）',doHelp:'货品会加进仓库库存。拍照或从相册选择（最多4页）。',doPhoto:'拍照 / 从相册选择',addPage:'再加一页',readDoc:'读取单据',reading:'正在读取单据…（约20–40秒）',docNo:'送货单 / 发票号码',pages:'页',dupWarn:'这张单据号码之前已经收过货',skipped:'不是仓库物品 — 已跳过',include:'＋ 仍然加入',noKey:'AI读取还没设置好（缺少API密钥），请通知Aldric。',aiFail:'读取失败。请拍清楚一点，或用“无订单收货”。',noUnit:'没写单位 — 已算作“包”，请确认'},
+  my:{pcs:'ခု',pack:'ထုပ်',vegMissing:'{n} မျိုး မရေတွက်ရသေး။ တင်မလား?',vegCounted:'ရေတွက်ပြီး',vegPacks:'ထုပ် / ခု',vegSpoilHelp:'ဘယ်လောက် ပစ်လိုက်လဲ (ပုပ်)?',vegSpoil:'ပုပ်သွား',vegZero:'မကျန်',vegNot:'မရေတွက်ရသေး',vegNever:'မရေတွက်ရသေး',vegLast:'နောက်ဆုံး',vegeNone:'ဟင်းသီးဟင်းရွက်စာရင်း မပြင်ဆင်ရသေးပါ။ မန်နေဂျာ: setupVege ကို run ပါ။',vegeHelp:'ဟင်းသီးဟင်းရွက်တိုင်း ဘူးဘယ်နှစ်ဘူးကျန်လဲ နှိပ်ပါ။ ¼ = ဘူး လေးပုံတစ်ပုံ။ မကျန်ရင် 0 နှိပ်ပါ။',vegeS:'S / M / L ဘူးထဲ ကျန်သည်',vege:'ဟင်းသီးဟင်းရွက် ရေတွက် (ည)',uploadOnlyS:'ဥပမာ ဟင်းသီးဟင်းရွက်။ ဓာတ်ပုံကို Drive တွင်သာ သိမ်းမည်၊ စတော့ မပြောင်း။',noOrderS:'ပစ္စည်းကို ကိုယ်တိုင်ရွေးပါ။ စတော့ထဲ ထည့်မည်။',back:'နောက်သို့',loading:'ဖွင့်နေသည်…',loadingSub:'ပထမဆုံးဖွင့်ချိန် စက္ကန့် ၅–၂၀ ကြာနိုင်သည်။ ခဏစောင့်ပါ။',loadSlow:'ကြာလွန်းနေသည်။ အင်တာနက်စစ်ပါ။ WhatsApp ထဲတွင် ဖွင့်ထားလျှင် ⋮ → Chrome ဖြင့်ဖွင့်ပါ (iPhone: Safari)။',retry:'ထပ်ကြိုးစားမည်',scanWhole:'ပုံအပြည့်',scanNext:'ရှေ့ဆက်',scanUse:'ဤပုံသုံးမည်',scanAdjust:'ပြင်မည်',scanCheck:'စစ်ပါ: စာမျက်နှာ မတ်နေပြီး စာ ရှင်းလား?',scanNoEdge:'စာရွက်အစွန်း မရှင်း — ပုံအပြည့် ထားသည်။ ဖြတ်လိုပါက ထောင့်များကို ဆွဲပါ။',who:'သင်ဘယ်သူလဲ?',pickName:'နာမည်ရွေးပါ',pin:'ဆိုင် PIN',start:'စတင်',out:'မီးဖိုချောင်သို့ ထုတ်ယူ',outS:'ပစ္စည်းများကို နှိပ်ပါ',paste:'စာရင်း ကူးထည့်',pasteS:'ရေးထားသော စာရင်းကို ကူးထည့်ပါ',recv:'ပစ္စည်း လက်ခံ',recvS:'ပေးသွင်းသူ ပို့ဆောင် + DO ဓာတ်ပုံ',wo:'ပျက်စီး စာရင်းသွင်း',woS:'သက်တမ်းကုန် / ပျက် / အေးခဲပျော်',count:'စတော့ရေတွက်',countS:'အပတ်စဉ် ရေတွက်ခြင်း',freq:'အသုံးများ',all:'အားလုံး',search:'ပစ္စည်းရှာရန်',review:'စစ်ဆေး',submit:'တင်သွင်း',items:'ခု',done:'သိမ်းပြီး ✓',again:'ပင်မသို့',pasteHelp:'တစ်ကြောင်းလျှင် ပစ္စည်းတစ်ခု။ ဥပမာ:\nငါးမည်း ၃ သေတ္တာ\nကိုကာကိုလာ ၂ သေတ္တာ',read:'စာရင်းဖတ်',check:'စာရင်းစစ်ပါ',okL:'မှန်',unsureL:'စစ်ပါ',noneL:'မတွေ့',choose:'— ပစ္စည်းရွေးပါ —',remove:'ဖျက်',qtyMissing:'အရေအတွက် မရေးထား — စစ်ပါ',reason:'အကြောင်းရင်း',expired:'သက်တမ်းကုန်',damaged:'ပျက်စီး',thawed:'အေးခဲပျော် / ပုပ်',other:'အခြား',note:'မှတ်ချက်',photo:'DO / ငွေတောင်းခံလွှာ ဓာတ်ပုံရိုက်',photoReq:'DO ဓာတ်ပုံ လိုအပ်သည်',openDel:'လက်ခံရန် ကျန်',noDel:'အော်ဒါမရှိ။ “အော်ဒါမပါ လက်ခံ” ကိုသုံးပါ။',noOrder:'လက်ဖြင့် လက်ခံ (DO / IV မပါ)',supplier:'ပေးသွင်းသူ',allRecv:'လက်ခံကြောင်း အတည်ပြု',onHand:'လက်ကျန်',counted:'ရေပြီး',notCounted:'မရေရသေး',countHelp:'စင်ပေါ်ရှိသည့်အတိုင်း ရေပါ။ နှိပ်ထားသောပစ္စည်းများသာ သိမ်းမည်။',errPin:'PIN မှားသည်',errStaff:'နာမည်အရင်ရွေးပါ',errEmpty:'သိမ်းစရာမရှိ',err:'အမှား',change:'ပြောင်း',confirmLines:'အဝါစာကြောင်းတိုင်းတွင် ✓ နှိပ်ပါ၊ အနီစာကြောင်းအတွက် ပစ္စည်းရွေးပါ',mixed:'ယူနစ် မကိုက်ညီပါ (သေတ္တာ/ထုပ်)။ အရေအတွက် စစ်ပါ',pickItem:'ပစ္စည်းရွေးပါ',otherItem:'🔍 အခြားပစ္စည်း…',pasteOut:'📦 ထုတ်ယူ',pasteIn:'📥 စတိုထဲထည့်',supOpt:'ပေးသွင်းသူ (မဖြစ်မနေမဟုတ်)',photoOpt:'DO ဓာတ်ပုံ (မဖြစ်မနေမဟုတ်)',close:'ပိတ်',cancel:'မလုပ်တော့',confirmOk:'✓ မှန်ကန်သည်',scanLoading:'စာရွက်အစွန်းရှာနေသည်…',scanFound:'အစွန်းတွေ့ပြီ — ထောင့်ကိုဆွဲ၍ပြင်နိုင်သည်',scanManual:'အပြာထောင့် ၄ ခုကို စာရွက်အစွန်းသို့ ဆွဲပါ',scanAuto:'အလိုအလျောက်',scanRotate:'လှည့်',scanBW:'စကင်ပုံစံ',scanDrop:'ဖျက်',scanDone:'ပြီးပြီ',scanTip:'စကင်ဖတ်ထားသော PDF ကိုလည်း ရွေးနိုင်သည်။',pdfBig:'PDF အရွယ်အစားကြီးလွန်း (8MB အများဆုံး)',uploadOnly:'ပို့ဆောင်လွှာ / ငွေတောင်းခံလွှာ (စတော့ မရေတွက်)',uploadHelp:'ဟင်းသီးဟင်းရွက် DO စသည်။ ဓာတ်ပုံကို Drive တွင် သိမ်းမည်။ စတော့ မပြောင်းပါ။ အခမဲ့။',upload:'တင်မည်',optional:'မဖြစ်မနေမဟုတ်',docType:'စာရွက်အမျိုးအစား',dt_DO:'DO',dt_INV:'ငွေတောင်းခံလွှာ',dt_ORDER:'အော်ဒါ',skipNotRec:'မရရှိ (ဖျက်ထား) — ကျော်ထားသည်',autoPowder:'အလိုအလျောက်ထည့်: 辣子鸡块 တစ်သေတ္တာလျှင် 辣子鸡调味粉 ၁ ထုပ်',cachedRead:'ယခင်ဖတ်ပြီး — အခမဲ့',doTitle:'ပို့ဆောင်လွှာ / ငွေတောင်းခံလွှာ (စတိုထဲ ထည့်မည်)',doHelp:'ပစ္စည်းများကို စတိုစတော့ထဲ ထည့်မည်။ ဓာတ်ပုံရိုက် သို့မဟုတ် ဓာတ်ပုံပြခန်းမှ ရွေးပါ (အများဆုံး ၄ မျက်နှာ)။',doPhoto:'ဓာတ်ပုံရိုက် / ပုံရွေး',addPage:'နောက်စာမျက်နှာ ထည့်',readDoc:'စာရွက်ဖတ်',reading:'စာရွက်ဖတ်နေသည်… (စက္ကန့် ၂၀–၄၀ ခန့်)',docNo:'DO / ငွေတောင်းခံလွှာ နံပါတ်',pages:'မျက်နှာ',dupWarn:'ဤစာရွက်နံပါတ်ကို လက်ခံပြီးဖြစ်သည်',skipped:'စတိုပစ္စည်းမဟုတ် — ကျော်ထားသည်',include:'＋ ထည့်မည်',noKey:'AI ဖတ်စနစ် မပြင်ဆင်ရသေး။ Aldric ကို ပြောပါ။',aiFail:'ဖတ်မရပါ။ ပိုရှင်းသောပုံ ရိုက်ပါ သို့မဟုတ် အော်ဒါမပါ လက်ခံ ကိုသုံးပါ။',noUnit:'ယူနစ် မရေးထား — ထုပ်အဖြစ် ရေထားသည်။ စစ်ပါ'}
 };
 let L = ls('lang') || 'zh';
 function t(k){ return (T[L]&&T[L][k]) || T.en[k] || k; }
@@ -134,17 +137,40 @@ function stockOf(it){ return (B.stockBase&&B.stockBase[it.id]!=null) ? fmtStock(
 document.querySelectorAll('.lang button').forEach(b=>{ b.onclick=()=>{ L=b.dataset.l; ls('lang',L); render(); }; });
 
 // ---------------- boot ----------------
-busy(true);
-call('getBoot').then(d=>{ B=d; busy(false); go(S.staff?'home':'login'); }).catch(e=>{ busy(false); $('main').innerHTML='<div class="msg e">'+esc(errMsg(e))+'</div>'; });
+function boot(){
+  $('main').innerHTML='<div class="card center" style="padding:28px 16px"><div style="font-size:30px">⏳</div><div style="font-weight:700;margin-top:6px">'+t('loading')+'</div><div class="sub" style="margin-top:6px">'+t('loadingSub')+'</div></div>';
+  let done=false; const slow=setTimeout(()=>{ if(!done) $('main').insertAdjacentHTML('beforeend','<div class="msg e" style="margin-top:10px">'+t('loadSlow')+'</div><button class="btn" onclick="boot()">↻ '+t('retry')+'</button>'); },30000);
+  call('getBoot').then(d=>{ done=true; clearTimeout(slow); B=d; go(S.staff?'home':'login'); })
+    .catch(e=>{ done=true; clearTimeout(slow); $('main').innerHTML='<div class="msg e">'+esc(errMsg(e))+'</div><div class="sub" style="margin:8px 0">'+t('loadSlow')+'</div><button class="btn" onclick="boot()">↻ '+t('retry')+'</button>'; });
+}
+boot();
 
-function go(view){ S.view=view; window.scrollTo(0,0); render(); }
+// ---- navigation: on-screen back + Android/iPhone back gesture stay inside the app ----
+const PARENT={vege:'home',tap:'home',paste:'home',deliv:'home',done:'home',review:'tap',recv:'deliv',upload:'deliv'};
+let navSkip=false;
+function guard(){ if(!(history.state&&history.state.g)) history.pushState({g:1},''); }
+function go(view){ S.view=view; window.scrollTo(0,0); render();
+  if(view==='home'||view==='login'){ if(history.state&&history.state.g){ navSkip=true; history.back(); } }
+  else guard(); }
+function goBack(){
+  const v=S.view, p= v==='check' ? (S.checkMode==='DO'?'deliv':'paste') : (PARENT[v]||'home');
+  go(p);
+}
+window.addEventListener('popstate',()=>{
+  if(navSkip){ navSkip=false; return; }
+  const sc=document.getElementById('scan');
+  if(sc){ const s2=sc.querySelector('#scS2'); if(s2&&s2.style.display!=='none') sc.querySelector('#scBack').click(); else sc.querySelector('#scDel').click(); guard(); return; }
+  if(!$('pk').classList.contains('hide')){ closePicker(); if(S.view!=='home'&&S.view!=='login') guard(); return; }
+  if(S.view&&S.view!=='home'&&S.view!=='login'){ goBack(); return; }
+  // at the home screen: a normal back press leaves the app
+});
 function render(){
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
   $('title').textContent = B ? B.outlet : 'Yonny SM';
   $('backBtn').classList.toggle('hide', !B || S.view==='home' || S.view==='login');
   $('bar').classList.add('hide');
   if(!B) return;
-  ({login:vLogin,home:vHome,tap:vTap,review:vReview,paste:vPaste,check:vCheck,deliv:vDeliv,recv:vRecv,done:vDone,upload:vUpload})[S.view]();
+  ({login:vLogin,home:vHome,tap:vTap,review:vReview,paste:vPaste,check:vCheck,deliv:vDeliv,recv:vRecv,done:vDone,upload:vUpload,vege:vVege})[S.view]();
 }
 
 // ---------------- views ----------------
@@ -163,6 +189,7 @@ function vHome(){
   ${btn('🚚',t('recv'),t('recvS'),"startDeliv()")}
   ${btn('🗑️',t('wo'),t('woS'),"startTap('WRITEOFF')")}
   ${btn('🔢',t('count'),t('countS'),"startTap('COUNT')")}
+  ${btn('🥬',t('vege'),t('vegeS'),"startVege()")}
   <div class="center sub" style="margin-top:14px">App version ${APP_VER}</div>`;
 }
 function btn(ic,a,b,fn){ return `<button class="big-btn" onclick="${fn}"><span class="ic">${ic}</span><span>${a}<small>${b}</small></span></button>`; }
@@ -314,7 +341,7 @@ function lineCard(l,i){
 }
 // ---- item picker: category first, then item (with search)
 let PK={cb:null,cat:'',q:''};
-function openPicker(cb){ PK={cb,cat:'',q:''}; $('pk').classList.remove('hide'); drawPicker(); }
+function openPicker(cb){ PK={cb,cat:'',q:''}; $('pk').classList.remove('hide'); drawPicker(); guard(); }
 function closePicker(){ $('pk').classList.add('hide'); $('pk').innerHTML=''; }
 function drawPicker(){
   const q=PK.q.trim().toLowerCase();
@@ -349,6 +376,48 @@ function drawCheckBar(){
       lines:S.lines.map(l=>({id:l.id,big:l.big,small:l.small,raw:l.raw,name:l.name,learn:!!l.learn}))}).then(r=>{S.pasteText='';S.pasteSup='';after(r);}).catch(fail); };
 }
 
+// ---------------- vege night count (S / M / L containers, ¼ steps) ----------------
+function vegName(v){ return L==='zh'? v.cn : L==='my'? (v.my||v.en) : v.en; }
+function startVege(){ S.veg={}; S.vegWaste={}; go('vege'); }
+function fq(n){ const w=Math.floor(n+1e-9), q=Math.round((n-w)*4); const r=(w?w:'')+(['','¼','½','¾'][q]||''); return r||'0'; }
+function vegKg(v,c){ if(v.by!=='BOX'||!(v.kg[0]||v.kg[1]||v.kg[2])) return null; return Math.round(((c.s||0)*v.kg[0]+(c.m||0)*v.kg[1]+(c.l||0)*v.kg[2])*10)/10; }
+function vegDet(v,c){ if(v.by!=='BOX') return (c.n||0)+' '+t(v.by==='PCS'?'pcs':'pack');
+  const a=[['S',c.s],['M',c.m],['L',c.l]].filter(x=>x[1]>0).map(x=>x[0]+' '+fq(x[1])); return a.join(' + ')||'0'; }
+function vegAdj(id,k,d,w){ const st=w?S.vegWaste:S.veg; const c=st[id]=st[id]||{}; c[k]=Math.max(0,Math.round(((c[k]||0)+d)*4)/4); if(!w) c.t=1; vVege(); }
+function vegZero(id){ S.veg[id]={s:0,m:0,l:0,n:0,t:1}; vVege(); }
+function vegRows(v,w){
+  const c=(w?S.vegWaste:S.veg)[v.id]||{}, col=w?'#b91c1c':'var(--ink)';
+  const row=(k,lab,steps)=>`<div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+      <b style="width:34px;color:${col}">${lab}</b><span style="flex:1;font-size:18px;font-weight:700;color:${col}">${v.by==='BOX'?fq(c[k]||0):(c[k]||0)}</span>
+      <div class="stp">${steps.map(([d,txt])=>`<button style="width:52px" onclick="vegAdj('${v.id}','${k}',${d},${w?1:0})">${txt}</button>`).join('')}</div></div>`;
+  return v.by==='BOX' ? ['s','m','l'].map((k,i)=>row(k,['S','M','L'][i],[[-0.25,'−¼'],[0.25,'+¼'],[1,'+1']])).join('')
+    : row('n',t(v.by==='PCS'?'pcs':'pack'),[[-1,'−1'],[1,'+1'],[5,'+5']]);
+}
+function vVege(){
+  const V=(B.vege||[]);
+  if(!V.length){ $('main').innerHTML=`<div class="msg e">${t('vegeNone')}</div>`; return; }
+  const card=v=>{ const c=S.veg[v.id], done=c&&c.t, kg=done?vegKg(v,c):null, wOpen=S.vegWaste[v.id]&&S.vegWaste[v.id].open;
+    return `<div class="card" style="${done?'border-color:var(--ok)':''}">
+      <div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1"><div style="font-weight:700;font-size:16px">${esc(vegName(v))}</div>
+        <div class="sub">${v.last?t('vegLast')+': '+esc(v.last)+(v.lastKg!==''&&v.lastKg!=null?' ≈ '+v.lastKg+' kg':'')+' · '+esc(v.lastDate):t('vegNever')}</div></div>
+        <span class="chip ${done?'on':''}" style="white-space:nowrap">${done?'✓ '+esc(vegDet(v,c))+(kg!=null?' ≈ '+kg+' kg':''):t('vegNot')}</span></div>
+      ${vegRows(v,0)}
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn sec" style="margin:0;flex:1;padding:9px" onclick="vegZero('${v.id}')">0 · ${t('vegZero')}</button>
+        <button class="btn sec" style="margin:0;flex:1;padding:9px;color:#b91c1c" onclick="S.vegWaste['${v.id}']=Object.assign(S.vegWaste['${v.id}']||{}, {open:!${!!wOpen}});vVege()">🗑️ ${t('vegSpoil')}</button></div>
+      ${wOpen?`<div style="margin-top:6px;padding:8px;border-radius:10px;background:#fef2f2"><div class="sub" style="color:#b91c1c">${t('vegSpoilHelp')}</div>${vegRows(v,1)}</div>`:''}
+    </div>`; };
+  const box=V.filter(v=>v.by==='BOX'), pk=V.filter(v=>v.by!=='BOX');
+  $('main').innerHTML=`<h3 style="margin:4px 0 4px">🥬 ${t('vege')}</h3><div class="sub" style="margin-bottom:10px">${t('vegeHelp')}</div>`+
+    box.map(card).join('')+(pk.length?`<h4 style="margin:14px 0 8px">${t('vegPacks')}</h4>`+pk.map(card).join(''):'')+'<div style="height:70px"></div>';
+  const n=Object.values(S.veg).filter(c=>c.t).length;
+  $('bar').classList.remove('hide'); $('barCnt').textContent=n+' / '+V.length+' '+t('vegCounted');
+  $('barBtn').textContent='✓ '+t('submit'); $('barBtn').disabled=!n;
+  $('barBtn').onclick=()=>{ const lines=V.filter(v=>(S.veg[v.id]&&S.veg[v.id].t)||(S.vegWaste[v.id]&&['s','m','l','n'].some(k=>S.vegWaste[v.id][k]>0))).map(v=>{ const c=S.veg[v.id]||{}, w=S.vegWaste[v.id]||{};
+      return {id:v.id,s:c.s||0,m:c.m||0,l:c.l||0,n:c.n||0,ws:w.s||0,wm:w.m||0,wl:w.l||0,wn:w.n||0}; });
+    if(n<V.length && !confirm(t('vegMissing').replace('{n}',V.length-n))) return;
+    busy(true); call('vegeSubmit',{pin:S.pin,staff:S.staff,lines}).then(r=>{ busy(false); S.veg={}; S.vegWaste={}; call('getBoot').then(d=>B=d); S.lastN=r.n; go('done'); }).catch(fail); };
+}
 // ---------------- document scanner (auto edges via OpenCV.js, manual 4-corner fallback) ----------------
 let CV_P = null;
 function loadCV(){
@@ -550,7 +619,7 @@ function scanOne(file){
       src.width=Math.round(img.width*sc); src.height=Math.round(img.height*sc); src.getContext('2d').drawImage(img,0,0,src.width,src.height);
       let q=defaultQuad(src.width,src.height), enhance=true, rot=0, flat=null, skew=0, result=null;
       const B='class="btn sec" style="margin:0;flex:1;padding:11px 4px;font-size:15px"';
-      const ov=document.createElement('div'); ov.id='scan';
+      const ov=document.createElement('div'); ov.id='scan'; guard();
       ov.style.cssText='position:fixed;inset:0;background:#111;z-index:30;display:flex;flex-direction:column;color:#fff';
       ov.innerHTML=`<div style="padding:10px 14px;font-weight:700"><span id="scMsg">${t('scanLoading')}</span></div>
         <div style="flex:1;position:relative;overflow:hidden" id="scWrap"><canvas id="scCv" style="position:absolute;touch-action:none"></canvas>
@@ -626,14 +695,14 @@ function vDeliv(){
       <button class="btn" ${S.doPhotos.length?'':'disabled'} onclick="readDoc()">🔍 ${t('readDoc')}</button>
     </div>` +
     (S.dels.length? `<h4 style="margin:14px 0 8px">${t('openDel')}</h4>`+S.dels.map((d,i)=>`<button class="big-btn" onclick="openDel(${i})"><span class="ic">🚚</span><span>${esc(d.sup||d.id)}<small>${esc(d.id)} · ${esc(d.date)} · ${d.lines.length} ${t('items')}</small></span></button>`).join('') : '') +
-    `<button class="btn sec" onclick="startTap('IN')">${t('noOrder')}</button>
-    <button class="btn sec" onclick="startUpload()">🥬 ${t('uploadOnly')}</button>`;
+    `<div style="height:6px"></div>${btn('✍️',t('noOrder'),t('noOrderS'),"startTap('IN')")}
+    ${btn('📎',t('uploadOnly'),t('uploadOnlyS'),"startUpload()")}`;
 }
 // ---- upload document only (vegetable DOs etc.) — no AI, no stock
 function startUpload(){ S.up={photos:[],supplier:'JA & EE',docType:'DO',docNo:''}; go('upload'); }
 function vUpload(){
   const u_=S.up, sups=['JA & EE','Cheng Keong','HY Supply','Yihai (YonnyOne)'];
-  $('main').innerHTML=`<h3 style="margin:4px 0 4px">🥬 ${t('uploadOnly')}</h3><div class="sub" style="margin-bottom:10px">${t('uploadHelp')}</div>
+  $('main').innerHTML=`<h3 style="margin:4px 0 4px">📎 ${t('uploadOnly')}</h3><div class="sub" style="margin-bottom:10px">${t('uploadHelp')}</div>
     <div class="card"><label style="margin-top:0">${t('supplier')}</label>
       <div class="chips">${sups.map(s=>`<button class="chip ${u_.supplier===s?'on':''}" onclick="S.up.supplier='${s}';vUpload()">${esc(s)}</button>`).join('')}</div>
       <input placeholder="${t('supplier')}" value="${esc(u_.supplier)}" oninput="S.up.supplier=this.value">

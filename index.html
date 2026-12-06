@@ -91,7 +91,7 @@
 <div id="pk" class="hide"></div>
 
 <script>
-const APP_VER='2026-12-07 b';
+const APP_VER='2026-12-07 c';
 // ---------------- i18n ----------------
 const T = {
   en:{vegOld:'old',vegeLeftHelp:'From the latest vege count. Grey = not counted since yesterday.',vegeLeftS:'Latest count of every vege',vegeLeft:'Vege left',vegeHomeS:'Count vege · see what is left',vegeHome:'Vege',vegNoMatch:'No vege matches the search.',tin:'tin',tray:'tray',vegUsual:'Usual order',grpDry:'Dry goods',grpKeep:'Keeps a few days',grpSlow:'Slow-moving',grpDaily:'Daily',vegFull:'Full',pcs:'pcs',pack:'pack',vegMissing:'{n} vege not counted yet. Submit anyway?',vegCounted:'counted',vegPacks:'Packs / pieces',vegSpoilHelp:'How much was thrown away (spoiled)?',vegSpoil:'Spoiled',vegZero:'None left',vegNot:'Not counted',vegNever:'Not counted yet',vegLast:'Last',vegeNone:'Vege list not set up yet. Manager: run setupVege in Apps Script.',vegeHelp:'For each vege, tap how full the box is: ¼, ½, ¾ or Full (tap Full again for each extra full box). Nothing left → tap 0.',vegeS:'Boxes left: S / M / L',vege:'Count vege (night)',uploadOnlyS:'e.g. vegetables. Photo saved to Drive only, stock not changed.',noOrderS:'Pick the items yourself. Adds to store stock.',back:'Back',loading:'Loading the app…',loadingSub:'First open can take 5–20 seconds. Please wait.',loadSlow:'Taking too long. Check the internet. If this opened inside WhatsApp, tap ⋮ → Open in Chrome (iPhone: open in Safari).',retry:'Try again',scanWhole:'Whole photo',scanNext:'Next',scanUse:'Use this',scanAdjust:'Adjust',scanCheck:'Check: is the page upright and the text clear?',scanNoEdge:'Paper edges not clear — whole photo kept. Drag the corners if you want to crop.',who:'Who are you?',pickName:'Pick your name',pin:'Store PIN',start:'Start',out:'Take out to kitchen',outS:'Tap items',paste:'Paste a list',pasteS:'Paste the list you wrote',recv:'Receive delivery',recvS:'Supplier delivery + DO photo',wo:'Write-off',woS:'Expired / damaged / thawed',count:'Stocktake',countS:'Weekly physical count',freq:'Frequent',all:'All',search:'Search item',review:'Review',submit:'Submit',items:'items',done:'Saved ✓',again:'Back to home',pasteHelp:'One item per line. Example:\nblack fish 3 ctn\nbasa 2 ctn 5 pkt\ncoke 2 ctn',read:'Read list',check:'Check the list',okL:'OK',unsureL:'Check',noneL:'Not found',choose:'— choose item —',remove:'Remove',qtyMissing:'No quantity written — check',reason:'Reason',expired:'Expired',damaged:'Damaged',thawed:'Thawed / spoiled',other:'Other',note:'Note',photo:'Take photo of DO / invoice',photoReq:'DO photo is required',openDel:'Deliveries waiting',noDel:'No orders loaded. Use “Receive without order”.',noOrder:'Manual receive (without DO / IV)',supplier:'Supplier',allRecv:'Confirm received',onHand:'In store',counted:'counted',notCounted:'Not counted yet',countHelp:'Count what is on the shelf. Only items you touch are saved.',errPin:'Wrong PIN',errStaff:'Pick your name first',errEmpty:'Nothing to save',err:'Error',change:'Change',confirmLines:'Tap ✓ Correct on each yellow line, and choose an item for each red line',mixed:'Unit does not match this item (e.g. box vs pack). Check the number.',pickItem:'Choose item',otherItem:'🔍 Other item…',pasteOut:'📦 Take out',pasteIn:'📥 Add into store',supOpt:'Supplier (optional)',photoOpt:'Photo of DO (optional)',close:'Close',cancel:'Cancel',confirmOk:'✓ Correct',scanLoading:'Finding the paper edges…',scanFound:'Edges found — drag a corner to adjust',scanManual:'Drag the 4 blue corners to the paper edges',scanAuto:'Auto',scanRotate:'Rotate',scanBW:'Scan look',scanDrop:'Remove',scanDone:'Done',scanTip:'Tip: you can also choose a scanned PDF (iPhone: Files → Scan Documents; Android: Google Drive → Scan).',pdfBig:'PDF too big (max 8 MB)',uploadOnly:'Delivery Order / Invoice (No stock count)',uploadHelp:'For vegetable DOs etc. Saves the photo to Drive. Stock is not changed. Free.',upload:'Upload',optional:'optional',docType:'Document type',dt_DO:'DO',dt_INV:'Invoice',dt_ORDER:'Order',skipNotRec:'Not received (crossed out) — skipped',autoPowder:'Added automatically: 1 pack 辣子鸡调味粉 per box of 辣子鸡块',cachedRead:'read before — no charge',doTitle:'Delivery Order / Invoice (To store)',doHelp:'Items are added to store stock. Take a photo or choose from gallery (max 4 pages).',doPhoto:'Take photo / choose from gallery',addPage:'Add another page',readDoc:'Read document',reading:'Reading the document… (about 20–40 seconds)',docNo:'DO / invoice no.',pages:'page(s)',dupWarn:'This document number was already received',skipped:'Not storeroom stock — skipped',include:'＋ Include anyway',noKey:'AI reader is not set up yet (API key missing). Tell Aldric.',aiFail:'Could not read the document. Try a clearer photo, or use Receive without order.',noUnit:'No unit written — counted as packs. Check.'},
@@ -393,7 +393,7 @@ function vVegeList(){
       return `<div class="vcard" data-k="${esc((v.cn+' '+v.en+' '+v.my).toLowerCase())}"><div style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line);background:#fff">
         <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(vegName(v))}</div>
           <div class="sub">${none?t('vegNever'):esc((v.lastAt||v.lastDate)+(v.lastBy?' · '+v.lastBy:''))}${!none&&!fresh?' · '+t('vegOld'):''}</div></div>
-        <div style="font-weight:800;font-size:16px;white-space:nowrap;color:${zero?'#b91c1c':none?'var(--muted)':'var(--ink)'};opacity:${!none&&!fresh?.55:1}">${none?'—':zero?t('vegZero'):esc(last)}</div></div></div>`; };
+        <div style="font-weight:800;font-size:16px;white-space:nowrap;color:${zero?'#b91c1c':none?'var(--muted)':'var(--ink)'};opacity:${!none&&!fresh?.55:1}">${none?'—':zero?t('vegZero'):esc(szTxt(last))}</div></div></div>`; };
     $('main').innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin:4px 0 8px"><h3 style="margin:0;flex:1">📋 ${t('vegeLeft')}</h3>
         <button class="btn sec" style="margin:0;width:auto;padding:8px 12px" onclick="vVegeList()">↻</button></div>
       <div class="sub" style="margin-bottom:8px">${t('vegeLeftHelp')}</div>
@@ -413,6 +413,12 @@ function vegName(v){ return L==='zh'? v.cn : L==='ms'? (v.my||v.en) : v.en; }
 function startVege(){ S.veg={}; S.vegWaste={}; S.vegQ=''; go('vege'); }
 function fq(n){ const w=Math.floor(n+1e-9), q=Math.round((n-w)*4); const r=(w?w:'')+(['','¼','½','¾'][q]||''); return r||'0'; }
 function vegKg(v,c){ return null; }   // boxes only — no kg
+// box size names: 中文 = 小 / 中 / 大, others = S / M / L. sz() for one letter, szTxt() for saved text like "M 1 + L 2"
+function sz(k){ k=String(k).toUpperCase(); return L==='zh'?({S:'小',M:'中',L:'大'}[k]||k):k; }
+function szTxt(x){ let r=String(x||'');
+  const U={zh:{'tin 罐':'罐','pkt 包':'包','pcs 个':'个'},en:{'tin 罐':'tin','pkt 包':'pkt','pcs 个':'pcs'},ms:{'tin 罐':'tin','pkt 包':'paket','pcs 个':'biji'}}[L]||{};
+  Object.keys(U).forEach(k=>{ r=r.split(k).join(U[k]); });
+  return L==='zh'?r.replace(/(^|[\s+])([SML])(?= ?[\d¼½¾])/g,(m,a,b)=>a+sz(b)):r; }
 function vegDet(v,c){
   const bx=(v.by==='BOX'?[['S',c.s],['M',c.m],['L',c.l]]:v.by==='S+PKT'?[['S',c.s]]:[]).filter(x=>x[1]>0).map(x=>x[0]+' '+fq(x[1]));
   if(v.by!=='BOX' && c.n) bx.push(c.n+' '+vegUnit(v));
@@ -434,7 +440,7 @@ function vegRows(v,w){
   const sizes=v.by==='S+PKT'?['s']:['s','m','l'];
   return sizes.map((k,i)=>{ const val=c[k]||0, full=Math.floor(val+1e-9), fr=Math.round((val-full)*4)/4;
     return `<div style="display:flex;align-items:center;gap:6px;margin-top:6px">
-      <b style="width:22px;color:${col}">${k.toUpperCase()}</b>
+      <b style="width:22px;color:${col}">${sz(k)}</b>
       <span style="width:46px;font-size:17px;font-weight:700;color:${col}">${fq(val)}</span>
       ${[[0.25,'¼'],[0.5,'½'],[0.75,'¾']].map(([f,x])=>`<button style="${bs};${fr===f?on:''}" onclick="vegFrac('${v.id}','${k}',${f},${W})">${x}</button>`).join('')}
       <button style="${bs};flex:1;${full?on:''}" onclick="vegSet('${v.id}','${k}',${full+1+fr},${W})">${t('vegFull')}${full?' ×'+full:''}</button>
@@ -449,8 +455,8 @@ function vVege(){
   const card=v=>{ const c=S.veg[v.id], done=c&&c.t, kg=done?vegKg(v,c):null, wOpen=S.vegWaste[v.id]&&S.vegWaste[v.id].open;
     return `<div class="card vcard" data-k="${esc((v.cn+' '+v.en+' '+v.my).toLowerCase())}" style="${done?'border-color:var(--ok)':''}">
       <div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1"><div style="font-weight:700;font-size:16px">${esc(vegName(v))}</div>
-        ${v.usual?`<div class="sub">${t('vegUsual')}: ${esc(v.usual)}</div>`:''}<div class="sub">${v.last?t('vegLast')+': '+esc(v.last)+(v.lastKg!==''&&v.lastKg!=null?' ≈ '+v.lastKg+' kg':'')+' · '+esc(v.lastDate):t('vegNever')}</div></div>
-        <span class="chip ${done?'on':''}" style="white-space:nowrap">${done?'✓ '+esc(vegDet(v,c))+(kg!=null?' ≈ '+kg+' kg':''):t('vegNot')}</span></div>
+        ${v.usual?`<div class="sub">${t('vegUsual')}: ${esc(v.usual)}</div>`:''}<div class="sub">${v.last?t('vegLast')+': '+esc(szTxt(v.last))+(v.lastKg!==''&&v.lastKg!=null?' ≈ '+v.lastKg+' kg':'')+' · '+esc(v.lastDate):t('vegNever')}</div></div>
+        <span class="chip ${done?'on':''}" style="white-space:nowrap">${done?'✓ '+esc(szTxt(vegDet(v,c)))+(kg!=null?' ≈ '+kg+' kg':''):t('vegNot')}</span></div>
       ${vegRows(v,0)}
       <div style="display:flex;gap:8px;margin-top:8px">
         <button class="btn sec" style="margin:0;flex:1;padding:9px" onclick="vegZero('${v.id}')">0 · ${t('vegZero')}</button>

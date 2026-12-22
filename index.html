@@ -91,12 +91,12 @@
 <div id="pk" class="hide"></div>
 
 <script>
-const APP_VER='2026-12-19 a';
+const APP_VER='2026-12-23 a';
 // ---------------- i18n ----------------
 const T = {
-  en:{vegOld:'old',vegeLeftHelp:'From the latest vege count. Grey = not counted since yesterday.',vegeLeftS:'Latest count of every vege',vegeLeft:'Vege left',vegeHomeS:'Count vege · see what is left',vegeHome:'Vege',vegNoMatch:'No vege matches the search.',tin:'tin',tray:'tray',vegUsual:'Usual order',grpDry:'Dry goods',grpKeep:'Keeps a few days',grpSlow:'Slow-moving',grpDaily:'Daily',vegFull:'Full',pcs:'pcs',pack:'pack',vegMissing:'{n} vege not counted yet. Submit anyway?',vegCounted:'counted',vegPacks:'Packs / pieces',vegSpoilHelp:'How much was thrown away (spoiled)?',vegSpoil:'Spoiled',vegZero:'None left',vegNot:'Not counted',vegNever:'Not counted yet',vegLast:'Last',vegeNone:'Vege list not set up yet. Manager: run setupVege in Apps Script.',vegeHelp:'For each vege, tap how full the box is: ¼, ½, ¾ or Full (tap Full again for each extra full box). Nothing left → tap 0.',vegeS:'Boxes left: S / M / L',vege:'Count vege (night)',uploadOnlyS:'e.g. vegetables. Photo saved to Drive only, stock not changed.',noOrderS:'Pick the items yourself. Adds to store stock.',back:'Back',loading:'Loading the app…',loadingSub:'First open can take 5–20 seconds. Please wait.',loadSlow:'Taking too long. Check the internet. If this opened inside WhatsApp, tap ⋮ → Open in Chrome (iPhone: open in Safari).',retry:'Try again',scanWhole:'Whole photo',scanNext:'Next',scanUse:'Use this',scanAdjust:'Adjust',scanCheck:'Check: is the page upright and the text clear?',scanNoEdge:'Paper edges not clear — whole photo kept. Drag the corners if you want to crop.',who:'Who are you?',pickName:'Pick your name',pin:'Store PIN',start:'Start',out:'Take out to kitchen',outS:'Tap items',paste:'Paste a list',pasteS:'Paste the list you wrote',recv:'Receive delivery',recvS:'Supplier delivery + DO photo',wo:'Write-off',woS:'Expired / damaged / thawed',count:'Stocktake',countS:'Weekly physical count',freq:'Frequent',all:'All',search:'Search item',review:'Review',submit:'Submit',items:'items',done:'Saved ✓',again:'Back to home',pasteHelp:'One item per line. Example:\nblack fish 3 ctn\nbasa 2 ctn 5 pkt\ncoke 2 ctn',read:'Read list',check:'Check the list',okL:'OK',unsureL:'Check',noneL:'Not found',choose:'— choose item —',remove:'Remove',qtyMissing:'No quantity written — check',reason:'Reason',expired:'Expired',damaged:'Damaged',thawed:'Thawed / spoiled',other:'Other',note:'Note',photo:'Take photo of DO / invoice',photoReq:'DO photo is required',openDel:'Deliveries waiting',noDel:'No orders loaded. Use “Receive without order”.',noOrder:'Manual receive (without DO / IV)',supplier:'Supplier',allRecv:'Confirm received',onHand:'In store',counted:'counted',notCounted:'Not counted yet',countHelp:'Count what is on the shelf. Only items you touch are saved.',errPin:'Wrong PIN',errStaff:'Pick your name first',errEmpty:'Nothing to save',err:'Error',change:'Change',confirmLines:'Tap ✓ Correct on each yellow line, and choose an item for each red line',mixed:'Unit does not match this item (e.g. box vs pack). Check the number.',pickItem:'Choose item',otherItem:'🔍 Other item…',pasteOut:'📦 Take out',pasteIn:'📥 Add into store',supOpt:'Supplier (optional)',photoOpt:'Photo of DO (optional)',close:'Close',cancel:'Cancel',confirmOk:'✓ Correct',scanLoading:'Finding the paper edges…',scanFound:'Edges found — drag a corner to adjust',scanManual:'Drag the 4 blue corners to the paper edges',scanAuto:'Auto',scanRotate:'Rotate',scanBW:'Scan look',scanDrop:'Remove',scanDone:'Done',scanTip:'Tip: you can also choose a scanned PDF (iPhone: Files → Scan Documents; Android: Google Drive → Scan).',pdfBig:'PDF too big (max 8 MB)',uploadOnly:'Delivery Order / Invoice (No stock count)',uploadHelp:'For vegetable DOs etc. Saves the photo to Drive. Stock is not changed. Free.',upload:'Upload',optional:'optional',docType:'Document type',dt_DO:'DO',dt_INV:'Invoice',dt_ORDER:'Order',skipNotRec:'Not received (crossed out) — skipped',autoPowder:'Added automatically: 1 pack 辣子鸡调味粉 per box of 辣子鸡块',cachedRead:'read before — no charge',doTitle:'Delivery Order / Invoice (To store)',doHelp:'Items are added to store stock. Take a photo or choose from gallery (max 4 pages).',doPhoto:'Take photo / choose from gallery',addPage:'Add another page',readDoc:'Read document',reading:'Reading the document… (about 20–40 seconds)',docNo:'DO / invoice no.',pages:'page(s)',dupWarn:'This document number was already received',skipped:'Not storeroom stock — skipped',include:'＋ Include anyway',noKey:'AI reader is not set up yet (API key missing). Tell Aldric.',aiFail:'Could not read the document. Try a clearer photo, or use Receive without order.',noUnit:'No unit written — counted as packs. Check.',noStock:'Not enough in store',noStockHelp:'The app shows less than you are taking. Count these items first (Stocktake), then take out again:',goCount:'Do the stocktake for these items now?'},
-  zh:{vegOld:'旧的',vegeLeftHelp:'以最新一次数菜为准。灰色 = 昨天以后还没数过。',vegeLeftS:'每样菜最新数到剩多少',vegeLeft:'剩菜清单',vegeHomeS:'晚上数菜 · 看还剩多少',vegeHome:'菜（数菜 / 剩菜）',vegNoMatch:'找不到这样菜。',tin:'罐',tray:'盘',vegUsual:'平时订',grpDry:'干货',grpKeep:'能收几天',grpSlow:'慢出品',grpDaily:'每天出品',vegFull:'满',pcs:'个',pack:'包',vegMissing:'还有 {n} 样没数。还是要提交吗？',vegCounted:'已数',vegPacks:'包装 / 个',vegSpoilHelp:'丢掉多少（坏掉）？',vegSpoil:'坏掉',vegZero:'没有了',vegNot:'未数',vegNever:'还没数过',vegLast:'上次',vegeNone:'菜单还没设置。请老板在 Apps Script 运行 setupVege。',vegeHelp:'每样菜按盒子剩多少：¼、½、¾ 或 满（多一盒满的就再按一次满）。没有了就按 0。',vegeS:'剩下几盒（小/中/大）',vege:'数菜（晚上）',uploadOnlyS:'例如菜。只存照片到 Drive，不改库存。',noOrderS:'自己选货品和数量，会加进库存。',back:'返回',loading:'正在加载…',loadingSub:'第一次打开可能要 5–20 秒，请稍等。',loadSlow:'太久了。请检查网络。如果是在 WhatsApp 里打开，请按 ⋮ → 用 Chrome 打开（iPhone 用 Safari）。',retry:'重试',scanWhole:'整张',scanNext:'下一步',scanUse:'用这张',scanAdjust:'调整',scanCheck:'检查：页面是否正、字是否清楚？',scanNoEdge:'找不到清楚的纸边 — 已保留整张照片。要裁剪可拖动角落。',who:'你是谁？',pickName:'选择名字',pin:'店铺密码',start:'开始',out:'领货到厨房',outS:'点选物品',paste:'粘贴清单',pasteS:'粘贴你写好的清单',recv:'收货',recvS:'供应商送货 + 拍送货单',wo:'报损',woS:'过期 / 损坏 / 解冻',count:'盘点',countS:'每周实物盘点',freq:'常用',all:'全部',search:'搜索物品',review:'核对',submit:'提交',items:'项',done:'已保存 ✓',again:'回到首页',pasteHelp:'一行一个物品，例如：\n黑鱼片 3箱\n巴沙 2箱 5包\ncoke 2 ctn',read:'读取清单',check:'核对清单',okL:'正确',unsureL:'请确认',noneL:'找不到',choose:'— 选择物品 —',remove:'删除',qtyMissing:'没写数量 — 请确认',reason:'原因',expired:'过期',damaged:'损坏',thawed:'解冻 / 变质',other:'其他',note:'备注',photo:'拍送货单 / 发票',photoReq:'必须拍送货单',openDel:'待收货',noDel:'没有订单。请用“无订单收货”。',noOrder:'手动收货（没有送货单 / 发票）',supplier:'供应商',allRecv:'确认收货',onHand:'库存',counted:'已点',notCounted:'未点',countHelp:'按货架实际数量点。只保存你点过的物品。',errPin:'密码错误',errStaff:'请先选名字',errEmpty:'没有可保存的内容',err:'错误',change:'更换',confirmLines:'请在每个黄色行按 ✓ 确认正确，红色行请选择物品',mixed:'单位和此物品不符（箱/包），请确认数量',pickItem:'选择物品',otherItem:'🔍 其他物品…',pasteOut:'📦 出库（领货）',pasteIn:'📥 入库（进货）',supOpt:'供应商（可不填）',photoOpt:'送货单照片（可不拍）',close:'关闭',cancel:'取消',confirmOk:'✓ 确认正确',scanLoading:'正在找单据边缘…',scanFound:'已找到边缘 — 可拖动角落调整',scanManual:'请把4个蓝色角拖到单据边缘',scanAuto:'自动',scanRotate:'旋转',scanBW:'扫描效果',scanDrop:'删除',scanDone:'完成',scanTip:'也可以选扫描的 PDF（iPhone：文件 → 扫描文稿；Android：Google Drive → 扫描）。',pdfBig:'PDF 太大（最多 8MB）',uploadOnly:'送货单 / 发票（不入库）',uploadHelp:'例如菜的送货单。照片存到 Drive，不会改库存，不收费。',upload:'上传',optional:'可不填',docType:'单据类型',dt_DO:'送货单',dt_INV:'发票',dt_ORDER:'订单',skipNotRec:'没收货（已划掉）— 已跳过',autoPowder:'自动加入：每箱辣子鸡块附1包辣子鸡调味粉',cachedRead:'之前已读取 — 不收费',doTitle:'送货单 / 发票（入库）',doHelp:'货品会加进仓库库存。拍照或从相册选择（最多4页）。',doPhoto:'拍照 / 从相册选择',addPage:'再加一页',readDoc:'读取单据',reading:'正在读取单据…（约20–40秒）',docNo:'送货单 / 发票号码',pages:'页',dupWarn:'这张单据号码之前已经收过货',skipped:'不是仓库物品 — 已跳过',include:'＋ 仍然加入',noKey:'AI读取还没设置好（缺少API密钥），请通知Aldric。',aiFail:'读取失败。请拍清楚一点，或用“无订单收货”。',noUnit:'没写单位 — 已算作“包”，请确认',noStock:'库存不够',noStockHelp:'系统库存比你要拿的少。请先盘点这些货，再领货：',goCount:'现在去盘点这些货吗？'},
-  ms:{vegOld:'lama',vegeLeftHelp:'Dari kiraan sayur terkini. Kelabu = belum dikira sejak semalam.',vegeLeftS:'Kiraan terkini setiap sayur',vegeLeft:'Baki sayur',vegeHomeS:'Kira sayur · lihat baki',vegeHome:'Sayur',vegNoMatch:'Tiada sayur yang sepadan.',tin:'tin',tray:'dulang',vegUsual:'Biasa order',grpDry:'Barang kering',grpKeep:'Tahan beberapa hari',grpSlow:'Kurang laku',grpDaily:'Harian',vegFull:'Penuh',pcs:'biji',pack:'paket',vegMissing:'{n} sayur belum dikira. Hantar juga?',vegCounted:'dikira',vegPacks:'Paket / biji',vegSpoilHelp:'Berapa banyak dibuang (rosak)?',vegSpoil:'Rosak',vegZero:'Habis',vegNot:'Belum kira',vegNever:'Belum pernah dikira',vegLast:'Lepas',vegeNone:'Senarai sayur belum disediakan. Pengurus: jalankan setupVege dalam Apps Script.',vegeHelp:'Untuk setiap sayur, tekan berapa penuh bekas: ¼, ½, ¾ atau Penuh (tekan Penuh lagi untuk setiap bekas penuh tambahan). Habis → tekan 0.',vegeS:'Bekas tinggal: S / M / L',vege:'Kira sayur (malam)',uploadOnlyS:'Cth. sayur. Gambar disimpan di Drive sahaja, stok tidak berubah.',noOrderS:'Pilih barang sendiri. Tambah ke stok stor.',back:'Kembali',loading:'Memuatkan aplikasi…',loadingSub:'Kali pertama boleh ambil 5–20 saat. Sila tunggu.',loadSlow:'Terlalu lama. Semak internet. Jika dibuka dalam WhatsApp, tekan ⋮ → Buka dalam Chrome (iPhone: buka dalam Safari).',retry:'Cuba lagi',scanWhole:'Gambar penuh',scanNext:'Seterusnya',scanUse:'Guna ini',scanAdjust:'Laras',scanCheck:'Semak: muka surat tegak dan tulisan jelas?',scanNoEdge:'Tepi kertas tidak jelas — gambar penuh disimpan. Tarik bucu untuk potong.',who:'Siapa anda?',pickName:'Pilih nama anda',pin:'PIN kedai',start:'Mula',out:'Ambil ke dapur',outS:'Tekan barang',paste:'Tampal senarai',pasteS:'Tampal senarai yang anda tulis',recv:'Terima barang',recvS:'Penghantaran pembekal + gambar DO',wo:'Hapus kira (write-off)',woS:'Luput / rosak / cair',count:'Kira stok',countS:'Kiraan fizikal mingguan',freq:'Kerap',all:'Semua',search:'Cari barang',review:'Semak',submit:'Hantar',items:'barang',done:'Disimpan ✓',again:'Kembali ke menu',pasteHelp:'Satu barang satu baris. Contoh:\nikan hitam 3 kotak\nbasa 2 kotak 5 paket\ncoke 2 kotak',read:'Baca senarai',check:'Semak senarai',okL:'OK',unsureL:'Semak',noneL:'Tidak jumpa',choose:'— pilih barang —',remove:'Buang',qtyMissing:'Tiada kuantiti — semak',reason:'Sebab',expired:'Luput',damaged:'Rosak',thawed:'Cair / rosak',other:'Lain-lain',note:'Nota',photo:'Ambil gambar DO / invois',photoReq:'Gambar DO diperlukan',openDel:'Penghantaran menunggu',noDel:'Tiada pesanan. Guna “Terima manual”.',noOrder:'Terima manual (tanpa DO / IV)',supplier:'Pembekal',allRecv:'Sahkan diterima',onHand:'Dalam stor',counted:'dikira',notCounted:'Belum dikira',countHelp:'Kira apa yang ada di rak. Hanya barang yang anda tekan akan disimpan.',errPin:'PIN salah',errStaff:'Pilih nama dulu',errEmpty:'Tiada apa untuk disimpan',err:'Ralat',change:'Tukar',confirmLines:'Tekan ✓ Betul pada setiap baris kuning, dan pilih barang untuk setiap baris merah',mixed:'Unit tidak sepadan dengan barang ini (cth. kotak vs paket). Semak nombor.',pickItem:'Pilih barang',otherItem:'🔍 Barang lain…',pasteOut:'📦 Ambil keluar',pasteIn:'📥 Masuk ke stor',supOpt:'Pembekal (pilihan)',photoOpt:'Gambar DO (pilihan)',close:'Tutup',cancel:'Batal',confirmOk:'✓ Betul',scanLoading:'Mencari tepi kertas…',scanFound:'Tepi dijumpai — tarik bucu untuk laras',scanManual:'Tarik 4 bucu biru ke tepi kertas',scanAuto:'Auto',scanRotate:'Putar',scanBW:'Rupa imbasan',scanDrop:'Buang',scanDone:'Siap',scanTip:'Tip: anda juga boleh pilih PDF imbasan (iPhone: Files → Scan Documents; Android: Google Drive → Scan).',pdfBig:'PDF terlalu besar (maks 8 MB)',uploadOnly:'Delivery Order / Invois (Tiada kira stok)',uploadHelp:'Untuk DO sayur dll. Simpan gambar ke Drive. Stok tidak berubah. Percuma.',upload:'Muat naik',optional:'pilihan',docType:'Jenis dokumen',dt_DO:'DO',dt_INV:'Invois',dt_ORDER:'Pesanan',skipNotRec:'Tidak diterima (dipotong) — dilangkau',autoPowder:'Ditambah automatik: 1 paket 辣子鸡调味粉 untuk setiap kotak 辣子鸡块',cachedRead:'pernah dibaca — tiada caj',doTitle:'Delivery Order / Invois (Ke stor)',doHelp:'Barang ditambah ke stok stor. Ambil gambar atau pilih dari galeri (maks 4 muka surat).',doPhoto:'Ambil gambar / pilih dari galeri',addPage:'Tambah muka surat',readDoc:'Baca dokumen',reading:'Membaca dokumen… (lebih kurang 20–40 saat)',docNo:'No. DO / invois',pages:'muka surat',dupWarn:'Nombor dokumen ini sudah diterima',skipped:'Bukan stok stor — dilangkau',include:'＋ Masukkan juga',noKey:'Pembaca AI belum disediakan (tiada API key). Beritahu Aldric.',aiFail:'Tidak dapat baca dokumen. Cuba gambar lebih jelas, atau guna Terima manual.',noUnit:'Tiada unit — dikira sebagai paket. Semak.',noStock:'Stok tidak cukup',noStockHelp:'Stok dalam aplikasi kurang daripada yang anda ambil. Kira barang ini dulu (Kira stok), kemudian ambil semula:',goCount:'Kira stok barang ini sekarang?'}
+  en:{vpBtn:"Paste my count",vpBtnS:"Paste the count you wrote on your phone",vpTitle:"Paste vege count",vpHelp:"Copy the count from your notes or WhatsApp and paste it here. You check it before anything is saved.",vpEx:"One vege per line. Example:\n莴笋 2大1中\n娃娃菜 大1 1/4 中1\n蒜头 3包 0.25小\n玉米 2条\n香茅 x",vpNothing:"No vege found in this text.",vpCheckHelp:"Not saved yet. Check the yellow and red ones, then fill in the count.",vpLook:"Please look at these",vpGood:"Read OK",vpAmt:"Amount",vpPick:"Choose vege",vpLeft:"{n} to confirm",vpFill:"Fill in the count",vpSkip:"These lines will NOT be filled in:",vpFilled:"{n} vege filled in from your list. Not saved yet — check, then press Submit.",vpBlankAll:"No number written ({n}) → all 0",vf_noname:"Not in the vege list. Choose the vege, or leave it (it will not be saved).",vf_guess:"Name is not exact. Is this the right vege?",vf_which:"Which one is it?",vf_blank:"No number written. Counted as 0 — correct?",vf_num:"Box size written but no amount. Choose the amount.",vf_nosize:"Box size not written (S / M / L). Choose the amount.",vf_unit:"This unit is not used for this vege. Check the amount.",vf_size:"This vege only has small boxes. Check the amount.",vf_little:"“A little” is counted as 1/4. Correct?",vf_round:"Rounded to the nearest 1/4. Check.",vf_big:"Very big number. Check.",vf_dup:"Written more than once — the amounts will be added together.",vf_text:"Some words were not understood. Check the amount.",vegOld:'old',vegeLeftHelp:'From the latest vege count. Grey = not counted since yesterday.',vegeLeftS:'Latest count of every vege',vegeLeft:'Vege left',vegeHomeS:'Count vege · see what is left',vegeHome:'Vege',vegNoMatch:'No vege matches the search.',tin:'tin',tray:'tray',vegUsual:'Usual order',grpDry:'Dry goods',grpKeep:'Keeps a few days',grpSlow:'Slow-moving',grpDaily:'Daily',vegFull:'Full',pcs:'pcs',pack:'pack',vegMissing:'{n} vege not counted yet. Submit anyway?',vegCounted:'counted',vegPacks:'Packs / pieces',vegSpoilHelp:'How much was thrown away (spoiled)?',vegSpoil:'Spoiled',vegZero:'None left',vegNot:'Not counted',vegNever:'Not counted yet',vegLast:'Last',vegeNone:'Vege list not set up yet. Manager: run setupVege in Apps Script.',vegeHelp:'For each vege, tap how full the box is: 1/4, 1/2, 3/4 or Full (tap Full again for each extra full box). Nothing left → tap 0.',vegeS:'Boxes left: S / M / L',vege:'Count vege (night)',uploadOnlyS:'e.g. vegetables. Photo saved to Drive only, stock not changed.',noOrderS:'Pick the items yourself. Adds to store stock.',back:'Back',loading:'Loading the app…',loadingSub:'First open can take 5–20 seconds. Please wait.',loadSlow:'Taking too long. Check the internet. If this opened inside WhatsApp, tap ⋮ → Open in Chrome (iPhone: open in Safari).',retry:'Try again',scanWhole:'Whole photo',scanNext:'Next',scanUse:'Use this',scanAdjust:'Adjust',scanCheck:'Check: is the page upright and the text clear?',scanNoEdge:'Paper edges not clear — whole photo kept. Drag the corners if you want to crop.',who:'Who are you?',pickName:'Pick your name',pin:'Store PIN',start:'Start',out:'Take out to kitchen',outS:'Tap items',paste:'Paste a list',pasteS:'Paste the list you wrote',recv:'Receive delivery',recvS:'Supplier delivery + DO photo',wo:'Write-off',woS:'Expired / damaged / thawed',count:'Stocktake',countS:'Weekly physical count',freq:'Frequent',all:'All',search:'Search item',review:'Review',submit:'Submit',items:'items',done:'Saved ✓',again:'Back to home',pasteHelp:'One item per line. Example:\nblack fish 3 ctn\nbasa 2 ctn 5 pkt\ncoke 2 ctn',read:'Read list',check:'Check the list',okL:'OK',unsureL:'Check',noneL:'Not found',choose:'— choose item —',remove:'Remove',qtyMissing:'No quantity written — check',reason:'Reason',expired:'Expired',damaged:'Damaged',thawed:'Thawed / spoiled',other:'Other',note:'Note',photo:'Take photo of DO / invoice',photoReq:'DO photo is required',openDel:'Deliveries waiting',noDel:'No orders loaded. Use “Receive without order”.',noOrder:'Manual receive (without DO / IV)',supplier:'Supplier',allRecv:'Confirm received',onHand:'In store',counted:'counted',notCounted:'Not counted yet',countHelp:'Count what is on the shelf. Only items you touch are saved.',errPin:'Wrong PIN',errStaff:'Pick your name first',errEmpty:'Nothing to save',err:'Error',change:'Change',confirmLines:'Tap ✓ Correct on each yellow line, and choose an item for each red line',mixed:'Unit does not match this item (e.g. box vs pack). Check the number.',pickItem:'Choose item',otherItem:'🔍 Other item…',pasteOut:'📦 Take out',pasteIn:'📥 Add into store',supOpt:'Supplier (optional)',photoOpt:'Photo of DO (optional)',close:'Close',cancel:'Cancel',confirmOk:'✓ Correct',scanLoading:'Finding the paper edges…',scanFound:'Edges found — drag a corner to adjust',scanManual:'Drag the 4 blue corners to the paper edges',scanAuto:'Auto',scanRotate:'Rotate',scanBW:'Scan look',scanDrop:'Remove',scanDone:'Done',scanTip:'Tip: you can also choose a scanned PDF (iPhone: Files → Scan Documents; Android: Google Drive → Scan).',pdfBig:'PDF too big (max 8 MB)',uploadOnly:'Delivery Order / Invoice (No stock count)',uploadHelp:'For vegetable DOs etc. Saves the photo to Drive. Stock is not changed. Free.',upload:'Upload',optional:'optional',docType:'Document type',dt_DO:'DO',dt_INV:'Invoice',dt_ORDER:'Order',skipNotRec:'Not received (crossed out) — skipped',autoPowder:'Added automatically: 1 pack 辣子鸡调味粉 per box of 辣子鸡块',cachedRead:'read before — no charge',doTitle:'Delivery Order / Invoice (To store)',doHelp:'Items are added to store stock. Take a photo or choose from gallery (max 4 pages).',doPhoto:'Take photo / choose from gallery',addPage:'Add another page',readDoc:'Read document',reading:'Reading the document… (about 20–40 seconds)',docNo:'DO / invoice no.',pages:'page(s)',dupWarn:'This document number was already received',skipped:'Not storeroom stock — skipped',include:'＋ Include anyway',noKey:'AI reader is not set up yet (API key missing). Tell Aldric.',aiFail:'Could not read the document. Try a clearer photo, or use Receive without order.',noUnit:'No unit written — counted as packs. Check.',noStock:'Not enough in store',noStockHelp:'The app shows less than you are taking. Count these items first (Stocktake), then take out again:',goCount:'Do the stocktake for these items now?'},
+  zh:{vpBtn:"粘贴数菜清单",vpBtnS:"把手机里写好的贴进来",vpTitle:"粘贴数菜清单",vpHelp:"从备忘录或 WhatsApp 复制写好的数量，贴在这里。保存之前会先让你核对。",vpEx:"一行一样菜，例如：\n莴笋 2大1中\n娃娃菜 大1 1/4 中1\n蒜头 3包 0.25小\n玉米 2条\n香茅 x",vpNothing:"这段文字里找不到菜。",vpCheckHelp:"还没保存。请看黄色和红色的，再放进数菜。",vpLook:"请看一下这些",vpGood:"读好了",vpAmt:"改数量",vpPick:"选菜",vpLeft:"还有 {n} 样要确认",vpFill:"放进数菜",vpSkip:"这些行不会放进去：",vpFilled:"已放进 {n} 样菜。还没保存 — 核对后请按“提交”。",vpBlankAll:"没写数量的 {n} 样 → 全部当 0",vf_noname:"菜单里没有这样菜。请选菜，或不理它（不会保存）。",vf_guess:"名字不完全一样，是这样菜吗？",vf_which:"是哪一样？",vf_blank:"没写数量，当作 0，对吗？",vf_num:"写了盒子大小，没写多少。请选数量。",vf_nosize:"没写大 / 中 / 小盒。请选数量。",vf_unit:"这样菜不是用这个单位数的，请核对数量。",vf_size:"这样菜只有小盒，请核对数量。",vf_little:"“一点”当作 1/4，对吗？",vf_round:"已取最接近的 1/4，请核对。",vf_big:"数量很大，请核对。",vf_dup:"写了不止一次 — 数量会加在一起。",vf_text:"有些字看不懂，请核对数量。",vegOld:'旧的',vegeLeftHelp:'以最新一次数菜为准。灰色 = 昨天以后还没数过。',vegeLeftS:'每样菜最新数到剩多少',vegeLeft:'剩菜清单',vegeHomeS:'晚上数菜 · 看还剩多少',vegeHome:'菜（数菜 / 剩菜）',vegNoMatch:'找不到这样菜。',tin:'罐',tray:'盘',vegUsual:'平时订',grpDry:'干货',grpKeep:'能收几天',grpSlow:'慢出品',grpDaily:'每天出品',vegFull:'满',pcs:'个',pack:'包',vegMissing:'还有 {n} 样没数。还是要提交吗？',vegCounted:'已数',vegPacks:'包装 / 个',vegSpoilHelp:'丢掉多少（坏掉）？',vegSpoil:'坏掉',vegZero:'没有了',vegNot:'未数',vegNever:'还没数过',vegLast:'上次',vegeNone:'菜单还没设置。请老板在 Apps Script 运行 setupVege。',vegeHelp:'每样菜按盒子剩多少：1/4、1/2、3/4 或 满（多一盒满的就再按一次满）。没有了就按 0。',vegeS:'剩下几盒（小/中/大）',vege:'数菜（晚上）',uploadOnlyS:'例如菜。只存照片到 Drive，不改库存。',noOrderS:'自己选货品和数量，会加进库存。',back:'返回',loading:'正在加载…',loadingSub:'第一次打开可能要 5–20 秒，请稍等。',loadSlow:'太久了。请检查网络。如果是在 WhatsApp 里打开，请按 ⋮ → 用 Chrome 打开（iPhone 用 Safari）。',retry:'重试',scanWhole:'整张',scanNext:'下一步',scanUse:'用这张',scanAdjust:'调整',scanCheck:'检查：页面是否正、字是否清楚？',scanNoEdge:'找不到清楚的纸边 — 已保留整张照片。要裁剪可拖动角落。',who:'你是谁？',pickName:'选择名字',pin:'店铺密码',start:'开始',out:'领货到厨房',outS:'点选物品',paste:'粘贴清单',pasteS:'粘贴你写好的清单',recv:'收货',recvS:'供应商送货 + 拍送货单',wo:'报损',woS:'过期 / 损坏 / 解冻',count:'盘点',countS:'每周实物盘点',freq:'常用',all:'全部',search:'搜索物品',review:'核对',submit:'提交',items:'项',done:'已保存 ✓',again:'回到首页',pasteHelp:'一行一个物品，例如：\n黑鱼片 3箱\n巴沙 2箱 5包\ncoke 2 ctn',read:'读取清单',check:'核对清单',okL:'正确',unsureL:'请确认',noneL:'找不到',choose:'— 选择物品 —',remove:'删除',qtyMissing:'没写数量 — 请确认',reason:'原因',expired:'过期',damaged:'损坏',thawed:'解冻 / 变质',other:'其他',note:'备注',photo:'拍送货单 / 发票',photoReq:'必须拍送货单',openDel:'待收货',noDel:'没有订单。请用“无订单收货”。',noOrder:'手动收货（没有送货单 / 发票）',supplier:'供应商',allRecv:'确认收货',onHand:'库存',counted:'已点',notCounted:'未点',countHelp:'按货架实际数量点。只保存你点过的物品。',errPin:'密码错误',errStaff:'请先选名字',errEmpty:'没有可保存的内容',err:'错误',change:'更换',confirmLines:'请在每个黄色行按 ✓ 确认正确，红色行请选择物品',mixed:'单位和此物品不符（箱/包），请确认数量',pickItem:'选择物品',otherItem:'🔍 其他物品…',pasteOut:'📦 出库（领货）',pasteIn:'📥 入库（进货）',supOpt:'供应商（可不填）',photoOpt:'送货单照片（可不拍）',close:'关闭',cancel:'取消',confirmOk:'✓ 确认正确',scanLoading:'正在找单据边缘…',scanFound:'已找到边缘 — 可拖动角落调整',scanManual:'请把4个蓝色角拖到单据边缘',scanAuto:'自动',scanRotate:'旋转',scanBW:'扫描效果',scanDrop:'删除',scanDone:'完成',scanTip:'也可以选扫描的 PDF（iPhone：文件 → 扫描文稿；Android：Google Drive → 扫描）。',pdfBig:'PDF 太大（最多 8MB）',uploadOnly:'送货单 / 发票（不入库）',uploadHelp:'例如菜的送货单。照片存到 Drive，不会改库存，不收费。',upload:'上传',optional:'可不填',docType:'单据类型',dt_DO:'送货单',dt_INV:'发票',dt_ORDER:'订单',skipNotRec:'没收货（已划掉）— 已跳过',autoPowder:'自动加入：每箱辣子鸡块附1包辣子鸡调味粉',cachedRead:'之前已读取 — 不收费',doTitle:'送货单 / 发票（入库）',doHelp:'货品会加进仓库库存。拍照或从相册选择（最多4页）。',doPhoto:'拍照 / 从相册选择',addPage:'再加一页',readDoc:'读取单据',reading:'正在读取单据…（约20–40秒）',docNo:'送货单 / 发票号码',pages:'页',dupWarn:'这张单据号码之前已经收过货',skipped:'不是仓库物品 — 已跳过',include:'＋ 仍然加入',noKey:'AI读取还没设置好（缺少API密钥），请通知Aldric。',aiFail:'读取失败。请拍清楚一点，或用“无订单收货”。',noUnit:'没写单位 — 已算作“包”，请确认',noStock:'库存不够',noStockHelp:'系统库存比你要拿的少。请先盘点这些货，再领货：',goCount:'现在去盘点这些货吗？'},
+  ms:{vpBtn:"Tampal kiraan",vpBtnS:"Tampal kiraan yang ditulis di telefon",vpTitle:"Tampal kiraan sayur",vpHelp:"Salin kiraan dari nota atau WhatsApp dan tampal di sini. Anda semak dulu sebelum disimpan.",vpEx:"Satu sayur satu baris. Contoh:\nBayam 1 sedang\nTomato besar 1 1/4\nJagung 2 biji\nSerai habis",vpNothing:"Tiada sayur dijumpai dalam teks ini.",vpCheckHelp:"Belum disimpan. Semak yang kuning dan merah, kemudian masukkan ke kiraan.",vpLook:"Sila semak ini",vpGood:"Dibaca OK",vpAmt:"Jumlah",vpPick:"Pilih sayur",vpLeft:"{n} perlu disahkan",vpFill:"Masukkan ke kiraan",vpSkip:"Baris ini TIDAK akan dimasukkan:",vpFilled:"{n} sayur dimasukkan. Belum disimpan — semak, kemudian tekan Hantar.",vpBlankAll:"Tiada nombor ({n}) → semua 0",vf_noname:"Tiada dalam senarai sayur. Pilih sayur, atau biarkan (tidak disimpan).",vf_guess:"Nama tidak tepat. Betulkah sayur ini?",vf_which:"Yang mana satu?",vf_blank:"Tiada nombor. Dikira 0 — betul?",vf_num:"Ada saiz bekas tetapi tiada jumlah. Pilih jumlah.",vf_nosize:"Saiz bekas (S / M / L) tidak ditulis. Pilih jumlah.",vf_unit:"Unit ini tidak digunakan untuk sayur ini. Semak jumlah.",vf_size:"Sayur ini hanya ada bekas kecil. Semak jumlah.",vf_little:"“Sikit” dikira 1/4. Betul?",vf_round:"Dibundarkan ke 1/4 terdekat. Semak.",vf_big:"Nombor terlalu besar. Semak.",vf_dup:"Ditulis lebih sekali — jumlah akan dicampur.",vf_text:"Ada perkataan tidak difahami. Semak jumlah.",vegOld:'lama',vegeLeftHelp:'Dari kiraan sayur terkini. Kelabu = belum dikira sejak semalam.',vegeLeftS:'Kiraan terkini setiap sayur',vegeLeft:'Baki sayur',vegeHomeS:'Kira sayur · lihat baki',vegeHome:'Sayur',vegNoMatch:'Tiada sayur yang sepadan.',tin:'tin',tray:'dulang',vegUsual:'Biasa order',grpDry:'Barang kering',grpKeep:'Tahan beberapa hari',grpSlow:'Kurang laku',grpDaily:'Harian',vegFull:'Penuh',pcs:'biji',pack:'paket',vegMissing:'{n} sayur belum dikira. Hantar juga?',vegCounted:'dikira',vegPacks:'Paket / biji',vegSpoilHelp:'Berapa banyak dibuang (rosak)?',vegSpoil:'Rosak',vegZero:'Habis',vegNot:'Belum kira',vegNever:'Belum pernah dikira',vegLast:'Lepas',vegeNone:'Senarai sayur belum disediakan. Pengurus: jalankan setupVege dalam Apps Script.',vegeHelp:'Untuk setiap sayur, tekan berapa penuh bekas: 1/4, 1/2, 3/4 atau Penuh (tekan Penuh lagi untuk setiap bekas penuh tambahan). Habis → tekan 0.',vegeS:'Bekas tinggal: S / M / L',vege:'Kira sayur (malam)',uploadOnlyS:'Cth. sayur. Gambar disimpan di Drive sahaja, stok tidak berubah.',noOrderS:'Pilih barang sendiri. Tambah ke stok stor.',back:'Kembali',loading:'Memuatkan aplikasi…',loadingSub:'Kali pertama boleh ambil 5–20 saat. Sila tunggu.',loadSlow:'Terlalu lama. Semak internet. Jika dibuka dalam WhatsApp, tekan ⋮ → Buka dalam Chrome (iPhone: buka dalam Safari).',retry:'Cuba lagi',scanWhole:'Gambar penuh',scanNext:'Seterusnya',scanUse:'Guna ini',scanAdjust:'Laras',scanCheck:'Semak: muka surat tegak dan tulisan jelas?',scanNoEdge:'Tepi kertas tidak jelas — gambar penuh disimpan. Tarik bucu untuk potong.',who:'Siapa anda?',pickName:'Pilih nama anda',pin:'PIN kedai',start:'Mula',out:'Ambil ke dapur',outS:'Tekan barang',paste:'Tampal senarai',pasteS:'Tampal senarai yang anda tulis',recv:'Terima barang',recvS:'Penghantaran pembekal + gambar DO',wo:'Hapus kira (write-off)',woS:'Luput / rosak / cair',count:'Kira stok',countS:'Kiraan fizikal mingguan',freq:'Kerap',all:'Semua',search:'Cari barang',review:'Semak',submit:'Hantar',items:'barang',done:'Disimpan ✓',again:'Kembali ke menu',pasteHelp:'Satu barang satu baris. Contoh:\nikan hitam 3 kotak\nbasa 2 kotak 5 paket\ncoke 2 kotak',read:'Baca senarai',check:'Semak senarai',okL:'OK',unsureL:'Semak',noneL:'Tidak jumpa',choose:'— pilih barang —',remove:'Buang',qtyMissing:'Tiada kuantiti — semak',reason:'Sebab',expired:'Luput',damaged:'Rosak',thawed:'Cair / rosak',other:'Lain-lain',note:'Nota',photo:'Ambil gambar DO / invois',photoReq:'Gambar DO diperlukan',openDel:'Penghantaran menunggu',noDel:'Tiada pesanan. Guna “Terima manual”.',noOrder:'Terima manual (tanpa DO / IV)',supplier:'Pembekal',allRecv:'Sahkan diterima',onHand:'Dalam stor',counted:'dikira',notCounted:'Belum dikira',countHelp:'Kira apa yang ada di rak. Hanya barang yang anda tekan akan disimpan.',errPin:'PIN salah',errStaff:'Pilih nama dulu',errEmpty:'Tiada apa untuk disimpan',err:'Ralat',change:'Tukar',confirmLines:'Tekan ✓ Betul pada setiap baris kuning, dan pilih barang untuk setiap baris merah',mixed:'Unit tidak sepadan dengan barang ini (cth. kotak vs paket). Semak nombor.',pickItem:'Pilih barang',otherItem:'🔍 Barang lain…',pasteOut:'📦 Ambil keluar',pasteIn:'📥 Masuk ke stor',supOpt:'Pembekal (pilihan)',photoOpt:'Gambar DO (pilihan)',close:'Tutup',cancel:'Batal',confirmOk:'✓ Betul',scanLoading:'Mencari tepi kertas…',scanFound:'Tepi dijumpai — tarik bucu untuk laras',scanManual:'Tarik 4 bucu biru ke tepi kertas',scanAuto:'Auto',scanRotate:'Putar',scanBW:'Rupa imbasan',scanDrop:'Buang',scanDone:'Siap',scanTip:'Tip: anda juga boleh pilih PDF imbasan (iPhone: Files → Scan Documents; Android: Google Drive → Scan).',pdfBig:'PDF terlalu besar (maks 8 MB)',uploadOnly:'Delivery Order / Invois (Tiada kira stok)',uploadHelp:'Untuk DO sayur dll. Simpan gambar ke Drive. Stok tidak berubah. Percuma.',upload:'Muat naik',optional:'pilihan',docType:'Jenis dokumen',dt_DO:'DO',dt_INV:'Invois',dt_ORDER:'Pesanan',skipNotRec:'Tidak diterima (dipotong) — dilangkau',autoPowder:'Ditambah automatik: 1 paket 辣子鸡调味粉 untuk setiap kotak 辣子鸡块',cachedRead:'pernah dibaca — tiada caj',doTitle:'Delivery Order / Invois (Ke stor)',doHelp:'Barang ditambah ke stok stor. Ambil gambar atau pilih dari galeri (maks 4 muka surat).',doPhoto:'Ambil gambar / pilih dari galeri',addPage:'Tambah muka surat',readDoc:'Baca dokumen',reading:'Membaca dokumen… (lebih kurang 20–40 saat)',docNo:'No. DO / invois',pages:'muka surat',dupWarn:'Nombor dokumen ini sudah diterima',skipped:'Bukan stok stor — dilangkau',include:'＋ Masukkan juga',noKey:'Pembaca AI belum disediakan (tiada API key). Beritahu Aldric.',aiFail:'Tidak dapat baca dokumen. Cuba gambar lebih jelas, atau guna Terima manual.',noUnit:'Tiada unit — dikira sebagai paket. Semak.',noStock:'Stok tidak cukup',noStockHelp:'Stok dalam aplikasi kurang daripada yang anda ambil. Kira barang ini dulu (Kira stok), kemudian ambil semula:',goCount:'Kira stok barang ini sekarang?'}
 };
 let L = ls('lang') || 'zh'; if(L==='my') L='ms';   // Burmese removed 6 Dec 2026 → Malay
 function t(k){ return (T[L]&&T[L][k]) || T.en[k] || k; }
@@ -161,7 +161,7 @@ function boot(){
 boot();
 
 // ---- navigation: on-screen back + Android/iPhone back gesture stay inside the app ----
-const PARENT={vege:'vegeMenu',vegeList:'vegeMenu',vegeMenu:'home',tap:'home',paste:'home',deliv:'home',done:'home',review:'tap',recv:'deliv',upload:'deliv'};
+const PARENT={vegPaste:'vege',vegCheck:'vegPaste',vege:'vegeMenu',vegeList:'vegeMenu',vegeMenu:'home',tap:'home',paste:'home',deliv:'home',done:'home',review:'tap',recv:'deliv',upload:'deliv'};
 let navSkip=false;
 function guard(){ if(!(history.state&&history.state.g)) history.pushState({g:1},''); }
 function go(view){ S.view=view; window.scrollTo(0,0); render();
@@ -185,7 +185,7 @@ function render(){
   $('backBtn').classList.toggle('hide', !B || S.view==='home' || S.view==='login');
   $('bar').classList.add('hide');
   if(!B) return;
-  ({login:vLogin,home:vHome,tap:vTap,review:vReview,paste:vPaste,check:vCheck,deliv:vDeliv,recv:vRecv,done:vDone,upload:vUpload,vege:vVege,vegeMenu:vVegeMenu,vegeList:vVegeList})[S.view]();
+  ({login:vLogin,home:vHome,tap:vTap,review:vReview,paste:vPaste,check:vCheck,deliv:vDeliv,recv:vRecv,done:vDone,upload:vUpload,vege:vVege,vegeMenu:vVegeMenu,vegeList:vVegeList,vegPaste:vVegePaste,vegCheck:vVegeCheck})[S.view]();
 }
 
 // ---------------- views ----------------
@@ -400,6 +400,7 @@ function drawCheckBar(){
 function vVegeMenu(){
   $('main').innerHTML=`<h3 style="margin:4px 0 10px">🥬 ${t('vegeHome')}</h3>
     ${btn('✍️',t('vege'),t('vegeS'),"startVege()")}
+    ${btn('📝',t('vpBtn'),t('vpBtnS'),"startVegePaste()")}
     ${btn('📋',t('vegeLeft'),t('vegeLeftS'),"go('vegeList')")}`;
 }
 function vVegeList(){
@@ -408,12 +409,12 @@ function vVegeList(){
     V.forEach(v=>{ const g=v.grp||''; let G=groups.find(x=>x.g===g); if(!G){ G={g,items:[]}; groups.push(G); } G.items.push(v); });
     const today=new Date(), tk=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
     const yd=new Date(today-864e5), yk=yd.getFullYear()+'-'+String(yd.getMonth()+1).padStart(2,'0')+'-'+String(yd.getDate()).padStart(2,'0');
-    const row=v=>{ const last=String(v.last||'').replace(' (old list)',''), none=!last, zero=last==='0';
+    const row=v=>{ const last=String(v.last||'').replace(' (old list)',''), none=!last, zero=/^0(\.0+)?( |$)/.test(last);
       const fresh=v.lastDate===tk||v.lastDate===yk;
       return `<div class="vcard" data-k="${esc((v.cn+' '+v.en+' '+v.my).toLowerCase())}"><div style="display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line);background:#fff">
         <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(vegName(v))}</div>
           <div class="sub">${none?t('vegNever'):esc((v.lastAt||v.lastDate)+(v.lastBy?' · '+v.lastBy:''))}${!none&&!fresh?' · '+t('vegOld'):''}</div></div>
-        <div style="font-weight:800;font-size:16px;white-space:nowrap;color:${zero?'#b91c1c':none?'var(--muted)':'var(--ink)'};opacity:${!none&&!fresh?.55:1}">${none?'—':zero?t('vegZero'):esc(szTxt(last))}</div></div></div>`; };
+        <div style="font-weight:800;font-size:16px;text-align:right;max-width:62%;color:${zero?'#b91c1c':none?'var(--muted)':'var(--ink)'};opacity:${!none&&!fresh?.55:1}">${none?'—':zero?t('vegZero'):esc(szTxt(last)).replace(/, /g,', <wbr>')}</div></div></div>`; };
     $('main').innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin:4px 0 8px"><h3 style="margin:0;flex:1">📋 ${t('vegeLeft')}</h3>
         <button class="btn sec" style="margin:0;width:auto;padding:8px 12px" onclick="vVegeList()">↻</button></div>
       <div class="sub" style="margin-bottom:8px">${t('vegeLeftHelp')}</div>
@@ -430,41 +431,49 @@ function vVegeList(){
 // ---------------- vege night count (S / M / L containers, ¼ steps) ----------------
 function vegUnit(v){ return t(v.by==='PCS'?'pcs':v.by==='TRAY'?'tray':v.by==='TIN'?'tin':'pack'); }   // S+PKT → packets
 function vegName(v){ return L==='zh'? v.cn : L==='ms'? (v.my||v.en) : v.en; }
-function startVege(){ S.veg={}; S.vegWaste={}; S.vegQ=''; go('vege'); }
+function startVege(){ S.veg={}; S.vegWaste={}; S.vegQ=''; S.vegNote=''; go('vege'); }
 function fq(n){ const w=Math.floor(n+1e-9), q=Math.round((n-w)*4); const r=(w?w:'')+(['','¼','½','¾'][q]||''); return r||'0'; }
 function vegKg(v,c){ return null; }   // boxes only — no kg
 // box size names: 中文 = 小 / 中 / 大, others = S / M / L. sz() for one letter, szTxt() for saved text like "M 1 + L 2"
 function sz(k){ k=String(k).toUpperCase(); return L==='zh'?({S:'小',M:'中',L:'大'}[k]||k):k; }
-function szTxt(x){ let r=String(x||'');
-  const U={zh:{'tin 罐':'罐','pkt 包':'包','pcs 个':'个'},en:{'tin 罐':'tin','pkt 包':'pkt','pcs 个':'pcs'},ms:{'tin 罐':'tin','pkt 包':'paket','pcs 个':'biji'}}[L]||{};
-  Object.keys(U).forEach(k=>{ r=r.split(k).join(U[k]); });
-  return L==='zh'?r.replace(/(^|[\s+])([SML])(?= ?[\d¼½¾])/g,(m,a,b)=>a+sz(b)):r; }
+function szTxt(x){   // saved text "M 1 + L 1¼" → 大：1+1/4, 中：1 (biggest first)
+  const FR={'¼':'1/4','½':'1/2','¾':'3/4'}, U={zh:{tin:'罐',pkt:'包',pcs:'个'},en:{tin:'tin',pkt:'pkt',pcs:'pcs'},ms:{tin:'tin',pkt:'paket',pcs:'biji'}}[L]||{};
+  const q=n=>n.replace(/^(\d*)([¼½¾])$/,(m,w,f)=>(w&&w!=='0'?w+'+':'')+FR[f]), box={}, rest=[];
+  for(const p of String(x||'').split(' + ')){
+    const m=p.match(/^([SML]) (\d*[¼½¾]?)$/), n=p.match(/^([\d.]+) (tin|pkt|pcs)( [罐包个])?$/);
+    if(m) box[m[1]]=q(m[2]); else if(n) rest.push(n[1]+' '+U[n[2]]); else rest.push(p); }
+  return ['L','M','S'].filter(k=>box[k]).map(k=>L==='zh'?sz(k)+'：'+box[k]:k+': '+box[k]).concat(rest).join(', '); }
+function fqs(n){ const w=Math.floor(n+1e-9), f=['','1/4','1/2','3/4'][Math.round((n-w)*4)]||''; return w&&f?w+'+'+f:f||String(w); }   // 1.25 → 1+1/4
 function vegDet(v,c){
   const bx=(v.by==='BOX'?[['S',c.s],['M',c.m],['L',c.l]]:v.by==='S+PKT'?[['S',c.s]]:[]).filter(x=>x[1]>0).map(x=>x[0]+' '+fq(x[1]));
-  if(v.by!=='BOX' && c.n) bx.push(c.n+' '+vegUnit(v));
+  if(v.by!=='BOX' && c.n) bx.push(c.n+' '+({TIN:'tin',PCS:'pcs'}[v.by]||(v.by==='TRAY'?vegUnit(v):'pkt')));
   return bx.join(' + ')||'0'; }
-function vegAdj(id,k,d,w){ const st=w?S.vegWaste:S.veg; const c=st[id]=st[id]||{}; c[k]=Math.max(0,Math.round(((c[k]||0)+d)*4)/4); if(!w) c.t=1; vVege(); }
+function vegCell(id,w){   // the numbers a row of buttons edits
+  if(w===2){ const l=S.vp[id]; if(l.st!=='ok'){ l.st='ok'; l.f={}; } l.open=true; return l.c; }
+  const st=w?S.vegWaste:S.veg; return st[id]=st[id]||{}; }
+function vegDraw(w){ if(w===2) vVegeCheck(); else vVege(); }
+function vegAdj(id,k,d,w){ const c=vegCell(id,w); c[k]=Math.max(0,Math.round(((c[k]||0)+d)*4)/4); if(!w) c.t=1; vegDraw(w); }
 function vegZero(id){ S.veg[id]={s:0,m:0,l:0,n:0,t:1}; vVege(); }
 // box rows: tap ¼ / ½ / ¾ for a part-filled box (tap again to clear), "Full" adds one full box each tap, ✕ clears the row
-function vegFrac(id,k,f,w){ const st=w?S.vegWaste:S.veg; const c=st[id]=st[id]||{}; const v=c[k]||0, full=Math.floor(v+1e-9), cur=Math.round((v-full)*4)/4;
-  c[k]=full+(cur===f?0:f); if(!w) c.t=1; vVege(); }
-function vegSet(id,k,val,w){ const st=w?S.vegWaste:S.veg; const c=st[id]=st[id]||{}; c[k]=val; if(!w) c.t=1; vVege(); }
-function vegRows(v,w){
-  const c=(w?S.vegWaste:S.veg)[v.id]||{}, col=w?'#b91c1c':'var(--ink)', W=w?1:0;
+function vegFrac(id,k,f,w){ const c=vegCell(id,w); const v=c[k]||0, full=Math.floor(v+1e-9), cur=Math.round((v-full)*4)/4;
+  c[k]=full+(cur===f?0:f); if(!w) c.t=1; vegDraw(w); }
+function vegSet(id,k,val,w){ const c=vegCell(id,w); c[k]=val; if(!w) c.t=1; vegDraw(w); }
+function vegRows(v,w,li){
+  const key=w===2?li:v.id, W=w||0, c=(w===2?S.vp[li].c:(w?S.vegWaste:S.veg)[v.id])||{}, red=w===1, col=red?'#b91c1c':'var(--ink)';
   const bs='padding:9px 0;min-width:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15px';
-  const on='background:'+(w?'#b91c1c':'var(--pri)')+';border-color:'+(w?'#b91c1c':'var(--pri)')+';color:#fff';
+  const on='background:'+(red?'#b91c1c':'var(--pri)')+';border-color:'+(red?'#b91c1c':'var(--pri)')+';color:#fff';
   const nRow=()=>{ const n=c.n||0;
     return `<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><b style="flex:1;color:${col};font-size:18px">${n} <span class="sub">${vegUnit(v)}</span></b>
-      <div class="stp">${[[-1,'−1'],[1,'+1'],[5,'+5']].map(([d,x])=>`<button style="width:52px" onclick="vegAdj('${v.id}','n',${d},${W})">${x}</button>`).join('')}</div></div>`; };
+      <div class="stp">${[[-1,'−1'],[1,'+1'],[5,'+5']].map(([d,x])=>`<button style="width:52px" onclick="vegAdj('${key}','n',${d},${W})">${x}</button>`).join('')}</div></div>`; };
   if(v.by!=='BOX' && v.by!=='S+PKT') return nRow();
   const sizes=v.by==='S+PKT'?['s']:['s','m','l'];
   return sizes.map((k,i)=>{ const val=c[k]||0, full=Math.floor(val+1e-9), fr=Math.round((val-full)*4)/4;
     return `<div style="display:flex;align-items:center;gap:6px;margin-top:6px">
       <b style="width:22px;color:${col}">${sz(k)}</b>
-      <span style="width:46px;font-size:17px;font-weight:700;color:${col}">${fq(val)}</span>
-      ${[[0.25,'¼'],[0.5,'½'],[0.75,'¾']].map(([f,x])=>`<button style="${bs};${fr===f?on:''}" onclick="vegFrac('${v.id}','${k}',${f},${W})">${x}</button>`).join('')}
-      <button style="${bs};flex:1;${full?on:''}" onclick="vegSet('${v.id}','${k}',${full+1+fr},${W})">${t('vegFull')}${full?' ×'+full:''}</button>
-      <button style="${bs};min-width:36px;color:var(--muted)" onclick="vegSet('${v.id}','${k}',0,${W})">✕</button></div>`; }).join('')+(v.by==='S+PKT'?nRow():'');
+      <span style="width:54px;font-size:16px;font-weight:700;color:${col}">${fqs(val)}</span>
+      ${[[0.25,'1/4'],[0.5,'1/2'],[0.75,'3/4']].map(([f,x])=>`<button style="${bs};${fr===f?on:''}" onclick="vegFrac('${key}','${k}',${f},${W})">${x}</button>`).join('')}
+      <button style="${bs};flex:1;${full?on:''}" onclick="vegSet('${key}','${k}',${full+1+fr},${W})">${t('vegFull')}${full?' ×'+full:''}</button>
+      <button style="${bs};min-width:36px;color:var(--muted)" onclick="vegSet('${key}','${k}',0,${W})">✕</button></div>`; }).join('')+(v.by==='S+PKT'?nRow():'');
 }
 function vegFilter(){ const q=(S.vegQ||'').trim().toLowerCase(); let any=0;
   document.querySelectorAll('#main .vgrp').forEach(g=>{ let n=0; g.querySelectorAll('.vcard').forEach(c=>{ const ok=!q||c.dataset.k.indexOf(q)>=0; c.style.display=ok?'':'none'; if(ok) n++; }); g.style.display=n?'':'none'; any+=n; });
@@ -476,7 +485,7 @@ function vVege(){
     return `<div class="card vcard" data-k="${esc((v.cn+' '+v.en+' '+v.my).toLowerCase())}" style="${done?'border-color:var(--ok)':''}">
       <div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1"><div style="font-weight:700;font-size:16px">${esc(vegName(v))}</div>
         ${v.usual?`<div class="sub">${t('vegUsual')}: ${esc(v.usual)}</div>`:''}<div class="sub">${v.last?t('vegLast')+': '+esc(szTxt(v.last))+(v.lastKg!==''&&v.lastKg!=null?' ≈ '+v.lastKg+' kg':'')+' · '+esc(v.lastDate):t('vegNever')}</div></div>
-        <span class="chip ${done?'on':''}" style="white-space:nowrap">${done?'✓ '+esc(szTxt(vegDet(v,c)))+(kg!=null?' ≈ '+kg+' kg':''):t('vegNot')}</span></div>
+        <span class="chip ${done?'on':''}" style="max-width:55%">${done?'✓ '+esc(szTxt(vegDet(v,c)))+(kg!=null?' ≈ '+kg+' kg':''):t('vegNot')}</span></div>
       ${vegRows(v,0)}
       <div style="display:flex;gap:8px;margin-top:8px">
         <button class="btn sec" style="margin:0;flex:1;padding:9px" onclick="vegZero('${v.id}')">0 · ${t('vegZero')}</button>
@@ -486,7 +495,8 @@ function vVege(){
   // groups in the order they appear in the Vege tab (每天 / 慢出品 / 能收几天 / 干货); no group → one list
   const GK={'每天':'grpDaily','慢出品':'grpSlow','能收几天':'grpKeep','干货':'grpDry'}, groups=[];
   V.forEach(v=>{ const g=v.grp||''; let G=groups.find(x=>x.g===g); if(!G){ G={g,items:[]}; groups.push(G); } G.items.push(v); });
-  $('main').innerHTML=`<h3 style="margin:4px 0 4px">🥬 ${t('vege')}</h3><div class="sub" style="margin-bottom:10px">${t('vegeHelp')}</div>
+  $('main').innerHTML=`<h3 style="margin:4px 0 4px">🥬 ${t('vege')}</h3>${S.vegNote?`<div class="msg s">${esc(S.vegNote)}</div>`:''}<div class="sub" style="margin-bottom:10px">${t('vegeHelp')}</div>
+    <button class="btn sec" style="margin:0 0 10px" onclick="startVegePaste()">📝 ${t('vpBtn')}</button>
     <input id="vq" placeholder="${t('search')}" value="${esc(S.vegQ||'')}" oninput="S.vegQ=this.value;vegFilter()">`+
     groups.map(G=>`<div class="vgrp">`+(G.g?`<h4 style="margin:16px 0 8px">${esc(GK[G.g]?t(GK[G.g]):G.g)}</h4>`:'')+G.items.map(card).join('')+`</div>`).join('')+
     `<div id="vnone" class="sub" style="display:none;text-align:center;padding:20px">${t('vegNoMatch')}</div><div style="height:70px"></div>`;
@@ -496,9 +506,183 @@ function vVege(){
   $('barBtn').textContent='✓ '+t('submit'); $('barBtn').disabled=!n;
   $('barBtn').onclick=()=>{ const lines=V.filter(v=>(S.veg[v.id]&&S.veg[v.id].t)||(S.vegWaste[v.id]&&['s','m','l','n'].some(k=>S.vegWaste[v.id][k]>0))).map(v=>{ const c=S.veg[v.id]||{}, w=S.vegWaste[v.id]||{};
       return {id:v.id,s:c.s||0,m:c.m||0,l:c.l||0,n:c.n||0,ws:w.s||0,wm:w.m||0,wl:w.l||0,wn:w.n||0}; });
-    if(n<V.length && !confirm(t('vegMissing').replace('{n}',V.length-n))) return;
+    if(n<V.length && !confirm(t('vegMissing').replace('{n}',V.length-n)+'\n\n'+V.filter(v=>!(S.veg[v.id]&&S.veg[v.id].t)).map(vegName).join(L==='zh'?'、':', '))) return;
     busy(true); call('vegeSubmit',{pin:S.pin,staff:S.staff,lines}).then(r=>{ busy(false); S.veg={}; S.vegWaste={}; call('getBoot').then(d=>B=d); S.lastN=r.n; S.lastVeg=1; go('done'); }).catch(fail); };
 }
+// ---------------- paste a vege count (staff write it on the phone first) ----------------
+// Read on the phone, nothing is saved here: lines → check screen → fills the normal count screen → Submit there.
+// Nicknames staff really use (WhatsApp counts, Dec 2026). Key = part of the 中文 name in the Vege tab.
+const VEG_ALIAS={
+  '娃娃菜':['娃娃菜','大白菜','娃娃','白菜','wawa cai','wawa','napa'], '莴笋':['莴笋','青笋','莴苣','窝笋','woh shun','wohsun'],
+  '香菇':['香菇','蘑菇','冬菇','花菇'], '金针菇':['金针菇','金针','enoki'], '扇子菇':['扇子菇','平菇','秀珍菇','oyster'],
+  '海鲜菇':['海鲜菇','大头菇'], '青生菜':['青生菜','生菜','salad hijau'], '罗马生菜':['罗马生菜','罗马','romaine','salad pendek'],
+  '香菜':['香菜','芫荽','芫茜','ketumbar','coriander'], '小青葱':['小青葱','青葱','小葱','daun bawang','spring onion'],
+  'Peeled garlic':['peeled garlic','蒜头','蒜米','蒜粒','蒜瓣','蒜','garlic','bawang putih'], '鸡蛋':['鸡蛋','蛋','eggs','egg','telur'],
+  '柠檬':['柠檬','lemon'], '茼蒿':['茼蒿','筒篙','筒蒿','茼篙','同蒿','tongho','tong ho'], '小白菜':['小白菜','sawi jepun','sawi'],
+  '油麦菜':['油麦菜','油麦','yumak','salad panjang'], '菠菜':['菠菜','波菜','spinach','bayam'], '番茄':['番茄','西红柿','tomato'],
+  '螺丝椒':['螺丝椒','螺丝辣椒','screw pepper'], '姜/':['姜','南姜','南疆','生姜','老姜','ginger','halia','lengkuas'],
+  '红小米辣':['红小米辣','红小米椒','红小辣椒','小红辣椒','红指天椒','cili padi merah'], '青小米辣':['青小米辣','青小米椒','青小辣椒','小青辣椒','青指天椒','cili padi hijau'],
+  '红美人椒':['红美人椒','红美人','大红辣椒','红大辣椒'], '青美人椒':['青美人椒','青美人','大青辣椒','青大辣椒'],
+  '咖喱叶':['咖喱叶','咖哩叶','curry leaves','daun kari'], '柠檬叶':['柠檬叶','lime leaves','daun limau'],
+  '大葱段':['大葱段','大葱','大青葱','蒜苗','韩国大葱','korea leek','korean leek','leek'], '豆芽':['豆芽','taugeh','tauge'],
+  'Corn':['corn','玉米','粟米','jagung'], '香茅':['香茅','serai','lemongrass'], '土豆':['大大大土豆','大土豆','土豆','马铃薯','potato','kentang'],
+  '鹌鹑蛋':['鹌鹑蛋','quail eggs','quail egg','puyuh'], '豆腐':['豆腐','tofu','tauhu'], 'Broccoli':['broccoli','brokoli','西兰花','西蓝花','青花菜'],
+  'Cauliflower':['cauliflower','白花椰菜','白花菜','菜花'], '紫洋葱':['紫洋葱','洋葱','红洋葱','onion','bawang merah'], '椰浆':['kara椰浆','椰浆','kara','santan']};
+function vpNorm(s){
+  s=String(s||'').replace(/❌/g,' x ').replace(/(\d)\s*([¼½¾])/g,'$1+$2').replace(/¼/g,'1/4').replace(/½/g,'1/2').replace(/¾/g,'3/4').normalize('NFKC').replace(/⁄/g,'/');
+  try{ s=s.replace(/[\p{Extended_Pictographic}\u200b-\u200f\ufe0f\u2060]/gu,' '); }catch(e){}
+  return s.toLowerCase().replace(/[‐‑‒–—―]/g,'-').replace(/\s+/g,' ').trim(); }
+function vpNames(){   // [{a:alias, id}] longest first
+  const out=[], seen={}, add=(a,id)=>{ a=vpNorm(a); if(a&&!seen[a]){ seen[a]=1; out.push({a,id}); } };
+  const V=B.vege||[];
+  V.forEach(v=>{ add(v.cn,v.id); add(v.en,v.id); add(v.my,v.id); String(v.cn).split(/[\/(（]/).slice(0,1).forEach(x=>add(x,v.id)); });
+  Object.keys(VEG_ALIAS).forEach(k=>{ const v=V.find(x=>x.cn.indexOf(k)===0) || V.find(x=>x.cn.indexOf(k)>=0); if(v) VEG_ALIAS[k].forEach(a=>add(a,v.id)); });
+  return out.sort((x,y)=>y.a.length-x.a.length); }
+function vpAt(str,names){   // name at the start of str?
+  return names.find(n=>str.startsWith(n.a) && !(/[a-z]$/.test(n.a) && /^[a-z]/.test(str.slice(n.a.length)))); }
+const VP_TOK=[
+  ['little',/^(只?剩)?(一点点|一点|1点点|1点(?!\d)|少许|一些|sikit|little)/], ['frac',/^四分之一/,()=>0.25], ['frac',/^四分之三/,()=>0.75],
+  ['frac',/^(\d+)\s?\/\s?(\d+)/,m=>+m[2]?m[1]/m[2]:NaN], ['num',/^(\d+(\.\d+)?|\.\d+)/,m=>+m[0]],
+  ['frac',/^(一半|半|half|setengah|separuh)/,()=>0.5], ['num',/^(满|full|penuh)/,()=>1],
+  ['zero',/^(没有了?|没了|沒有了?|没|無|无|用完了?|卖完了?|完了|空的?|零|habis|tiada|none|nil|x(?![a-z])|×)/],
+  ['num',/^[一二两三四五六七八九]/,m=>({一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9})[m[0]]],
+  ['size',/^(大|big|large|besar|l(?![a-z]))/,()=>'l'], ['size',/^(中|medium|med|mid|sedang|m(?![a-z]))/,()=>'m'], ['size',/^(小|small|kecil|s(?![a-z]))/,()=>'s'],
+  ['unit',/^(大包|小包|包|pkts?|packets?|packs?|paket)/,()=>'PKT'], ['unit',/^(罐|tins?(?![a-z])|cans?(?![a-z]))/,()=>'TIN'],
+  ['unit',/^(条|粒|颗|根|棵|朵|pcs?(?![a-z])|biji|batang)/,()=>'PCS'], ['ge',/^个/], ['unit',/^(kg|公斤|斤|克|g(?![a-z])|台|盘|板|箱|trays?|ctn)/,()=>'?'],
+  ['fill',/^(盒子?|切的?|剩下?|还有|的|box(es)?|container|bekas|tinggal|cut)/], ['cut',/^[,、;。]/], ['sep',/^[\s:\-=~+&.()*_|]/]];
+function vpTokens(str,names,first){   // → {tok, rest}; stops where another vege name starts
+  const tok=[]; let i=0, gap=first;
+  while(i<str.length){ const r=str.slice(i);
+    if(gap){ const nx=vpAt(r,names); if(nx&&i>0) return {tok,rest:r}; }
+    let hit=null; for(const [k,re,f] of VP_TOK){ const m=r.match(re); if(m){ hit={k,v:f?f(m):null,s:m[0]}; break; } }
+    if(!hit) hit={k:'text',s:Array.from(r)[0]};
+    tok.push(hit); i+=hit.s.length; gap=hit.k==='sep'||hit.k==='cut'; }
+  return {tok,rest:''}; }
+// tokens → {s,m,l (boxes), units:[{u,q}], bare:[q], zero, flags}
+function vpQty(tok){
+  const o={s:0,m:0,l:0,units:[],bare:[],zero:false,flags:{},any:false,sized:false,text:''};
+  const T1=[]; let glued=true, sepTxt='';   // join "1 1/4", "1+1/4", "1半"
+  tok.forEach(k=>{
+    if(k.k==='sep'){ sepTxt+=k.s; return; } if(k.k==='fill') return;
+    const p=T1[T1.length-1];
+    if(k.k==='text'){ o.text+=k.s; o.flags.text=1; return; }
+    if(k.k==='frac'&&k.v>1) o.flags.round=1;
+    if(k.k==='frac'&&p&&p.k==='num'&&!p.j&&Number.isInteger(p.v)&&k.v<1){ p.v+=k.v; p.j=1; }
+    else T1.push(k.k==='frac'?{k:'num',v:k.v,j:1}:k.k==='little'?{k:'num',v:0.25,j:1,little:1}:{k:k.k,v:k.v});
+    sepTxt=''; });
+  T1.forEach(k=>{ if(k.little) o.flags.little=1; });
+  const segs=[[]]; T1.forEach(k=>{ if(k.k==='cut') segs.push([]); else segs[segs.length-1].push(k); });
+  const put=(sz,q)=>{ o[sz]+=q; o.sized=true; o.any=true; };
+  segs.forEach(sg=>{ let cur=null, curN=0, pend=[];
+    const close=()=>{ if(cur){ if(pend.length>1) o.flags.text=1; pend.forEach(q=>put(cur,q)); if(!pend.length&&!curN) o.flags.num=1; } else pend.forEach(q=>{ o.bare.push(q); o.any=true; }); pend=[]; cur=null; curN=0; };
+    sg.forEach((k,i)=>{
+      if(k.k==='num') pend.push(k.v);
+      else if(k.k==='zero') o.zero=true;
+      else if(k.k==='size'){ if(!cur&&pend.length){ put(k.v,pend.pop()); if(pend.length){ pend.forEach(q=>o.bare.push(q)); pend=[]; } } else { close(); cur=k.v; } }
+      else if(k.k==='unit'||k.k==='ge'){ if(k.k==='ge'&&cur) return;
+        if(pend.length){ o.units.push({u:k.v||'PCS',q:pend.pop()}); o.any=true; if(cur){ if(pend.length) pend.forEach(q=>put(cur,q)); else o.flags.num=1; cur=null; pend=[]; } } else o.flags.text=1; } });
+    close(); });
+  return o; }
+// put a quantity on a vege: l.c = {s,m,l,n}, l.f = flags, l.st = ok / unsure / need (item or amount missing)
+function vpApply(l){
+  const v=(B.vege||[]).find(x=>x.id===l.id), o=l.o, c={s:0,m:0,l:0,n:0}, f=Object.assign({},o.flags,l.f0||{});
+  l.f=f; l.c=c; if(!v){ l.st='need'; return l; }
+  const box=v.by==='BOX', sp=v.by==='S+PKT'; let need=false; const r4=q=>{ const r=Math.round(q*4)/4; if(Math.abs(r-q)>0.001||(!r&&q)) f.round=1; return r||(q?0.25:0); };
+  if(!o.any&&!o.zero&&!f.num&&!f.text&&!o.units.length) f.blank=1;                 // name only → 0, but staff must confirm
+  if(box||sp){
+    if(box) ['s','m','l'].forEach(k=>c[k]=r4(o[k])); else { c.s=r4(o.s+o.m+o.l); if(o.m||o.l) f.size=1; }
+    o.bare.forEach(q=>{ if(!q) return; if(sp){ c.n+=q; f.unit=1; } else { f.nosize=1; } });
+    o.units.forEach(x=>{ if(sp&&x.u==='PKT') c.n+=x.q; else if(x.q) f.unit=1; });
+    if(c.s>9||c.m>9||c.l>9) f.big=1;
+  } else {
+    o.bare.forEach(q=>c.n+=q); o.units.forEach(x=>{ if(x.u==='?') f.unit=1; else { c.n+=x.q; if(x.u!==v.by) f.unit=1; } });
+    if(o.sized&&(o.s||o.m||o.l)) f.unit=1; if(c.n>60) f.big=1; }
+  if(c.n%0.25) c.n=r4(c.n);
+  const tot=c.s+c.m+c.l+c.n;
+  if(!tot && (f.nosize||f.unit||f.num||f.text)) need=true;
+  if(!isFinite(tot)){ need=true; c.s=c.m=c.l=c.n=0; }
+  l.st=need?'need':Object.keys(f).length?'unsure':'ok'; return l; }
+function vpParse(text){
+  const names=vpNames(), V=B.vege||[], all=vpNorm(text), id=k=>(V.find(v=>v.cn.indexOf(k)===0)||{}).id, out=[];
+  const mk=(raw,vid,str,x)=>out.push(vpApply(Object.assign({raw,id:vid||'',o:vpQty(vpTokens(str,[],false).tok)},x||{})));
+  String(text).split(/\r?\n/).forEach(line=>{
+    let s=vpNorm(line).replace(/^\[[^\]]*\d:\d\d[^\]]*\]\s*[^:]*:\s*/,'').replace(/^\d{1,2}\s?[.)、]\s*(?=[^\d\s])/,'').replace(/^[\s\-*•·.]+/,'');
+    let guardN=0;
+    while(s&&guardN++<60){
+      // 红辣椒 小0.75小 大1中 = small chilli 0.75 小盒 + big chilli 1 中盒
+      const ch=s.match(/^(红|青|绿)(辣椒|椒)[\s:\-]*/);
+      if(ch){ const col=ch[1]==='红'?'红':'青', sm=id(col+'小米辣'), bg=id(col+'美人椒'), rest=s.slice(ch[0].length), ps=[]; let r=rest,m;
+        while((m=r.match(/^(大|小)[\s:]*((?:\d+\s*[+ ]\s*)?(?:\d+\s?\/\s?\d+|\d*\.?\d+)\s?(?:大|中|小)|半\s?(?:大|中|小)|x|0(?!\.))(?=$|[\s,、\-大小])[\s,、\-]*/))){ ps.push([m[1],m[2]]); r=r.slice(m[0].length); }
+        if(ps.length&&!r&&sm&&bg){ ps.forEach(p=>mk(ch[1]+ch[2]+' '+p[0]+' '+p[1],p[0]==='小'?sm:bg,p[1])); break; }
+        if(sm||bg){ mk(s,sm||bg,rest,{f0:{which:1},opts:[sm,bg].filter(Boolean)}); break; } }
+      let nm=vpAt(s,names), x={}, len=nm?nm.a.length:0;
+      if(!nm||nm.a==='菜花'){ const cf=s.match(/^(花椰菜|花菜|菜花)/);
+        if(cf){ const br=id('Broccoli'), ca=id('Cauliflower'), hasW=/白花|cauliflower/.test(all), hasB=/西兰花|西蓝花|broccoli|brokoli/.test(all);
+          len=cf[0].length; nm={id:hasB&&!hasW?ca:br}; if(hasB===hasW) x={f0:{which:1},opts:[br,ca].filter(Boolean)}; } }
+      if(nm){ const t1=vpTokens(s.slice(len),names,true), raw=s.slice(0,s.length-t1.rest.length).trim();
+        out.push(vpApply(Object.assign({raw,id:nm.id,o:vpQty(t1.tok)},x))); s=t1.rest; continue; }
+      // amount first ("0.5大 柠檬")
+      const k=[...s].length>1?names.map(n=>({n,i:s.indexOf(n.a)})).filter(z=>z.i>0&&z.i+z.n.a.length===s.length)[0]:null;
+      if(k){ const o=vpQty(vpTokens(s.slice(0,k.i),[],false).tok); if(!o.flags.text&&o.any){ out.push(vpApply({raw:s,id:k.n.id,o})); break; } }
+      // unknown name: shortest start whose rest is a clean amount
+      let cut=s.length; for(let i=1;i<s.length;i++){ const o=vpQty(vpTokens(s.slice(i),[],false).tok); if(!o.flags.text&&(o.any||o.zero)){ cut=i; break; } }
+      const name=s.slice(0,cut).replace(/[\s:\-]+$/,''), learned=vpLearned()[name], o=vpQty(vpTokens(s.slice(cut),[],false).tok);
+      if(!/[a-z\u3400-\u9fff]/.test(name)&&!o.any) break;                       // only symbols / nothing readable
+      const sg=vpGuess(name,names), best=V.some(v=>v.id===learned)?learned:sg.close;
+      out.push(vpApply({raw:s,name,id:best||'',o,opts:sg.ids,f0:best?{guess:1}:{noname:1}})); break; } });
+  // same vege written twice (e.g. 姜 + 南姜): blank / 0 lines are fine when another line has the amount
+  const tot=l=>l.c.s+l.c.m+l.c.l+l.c.n;
+  out.forEach(l=>{ if(!l.id) return; const sib=out.filter(y=>y.id===l.id&&y!==l); if(!sib.length) return;
+    if(!tot(l)&&l.f.blank&&sib.some(tot)){ l.f={}; l.st='ok'; } else if(tot(l)&&sib.some(tot)&&l.st==='ok'){ l.f.dup=1; l.st='unsure'; } });
+  out.forEach(l=>l.grp0=l.st==='ok'?1:0);
+  return out; }
+function vpGuess(name,names){   // look-alike names for an unknown word
+  const ed=(a,b)=>{ const d=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ let p=d[0]; d[0]=i; for(let j=1;j<=b.length;j++){ const q=d[j]; d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=q; } } return d[b.length]; };
+  const best={}; names.forEach(n=>{ const e=ed(name,n.a), k=e/Math.max(name.length,n.a.length); if(k<0.7&&(best[n.id]==null||k<best[n.id].k)) best[n.id]={k,e,len:n.a.length}; });
+  const ids=Object.keys(best).sort((a,b)=>best[a].k-best[b].k).slice(0,3), b0=best[ids[0]];
+  return {ids,close:b0&&b0.k<=0.34&&(!ids[1]||best[ids[1]].k>b0.k)?ids[0]:''}; }
+function vpLearned(){ try{ return JSON.parse(ls('vegNames')||'{}')||{}; }catch(e){ return {}; } }   // names staff matched by hand, this phone only
+
+function startVegePaste(){ if(S.view!=='vege') startVege(); go('vegPaste'); }
+function vVegePaste(){
+  $('main').innerHTML=`<h3 style="margin:4px 0 8px">📋 ${t('vpTitle')}</h3><div class="sub" style="margin-bottom:8px">${t('vpHelp')}</div>
+    <textarea id="vtx" style="min-height:300px" placeholder="${esc(t('vpEx'))}" oninput="S.vegText=this.value">${esc(S.vegText||'')}</textarea>
+    <button class="btn" onclick="vpRead()">${t('read')} →</button>`; }
+function vpRead(){ S.vegText=$('vtx').value; if(!S.vegText.trim()) return; const r=vpParse(S.vegText); if(!r.length) return alert(t('vpNothing')); S.vp=r; go('vegCheck'); }
+function vpDone(i){ const l=S.vp[i]; l.st='ok'; l.f={}; l.open=false; vVegeCheck(); }
+function vpSet(i,id){ const l=S.vp[i]; l.id=id; l.f0=null; if(l.edited){ l.edited=false; } vpApply(l); if(l.name){ const m=vpLearned(); m[l.name]=id; ls('vegNames',JSON.stringify(m)); } if(l.st==='ok') l.f={}; vVegeCheck(); }
+function vpPick(i){   // choose from the vege list
+  $('pk').classList.remove('hide'); guard();
+  $('pk').innerHTML=`<div class="ph"><button onclick="closePicker()">✕</button><span>${t('vpPick')}: ${esc(S.vp[i].raw)}</span></div><div class="pb">${(B.vege||[]).map(v=>`<button class="prow" onclick="closePicker();vpSet(${i},'${v.id}')"><b>${esc(vegName(v))}</b><div class="sub">${esc(L==='zh'?v.en:v.cn)}</div></button>`).join('')}</div>`; }
+function vpBlankZero(){ S.vp.forEach(l=>{ if(l.st==='unsure'&&l.f.blank&&Object.keys(l.f).length===1){ l.st='ok'; l.f={}; } }); vVegeCheck(); }
+function vVegeCheck(){
+  const V=B.vege||[], nm=id=>{ const v=V.find(x=>x.id===id); return v?vegName(v):''; };
+  const FL=['noname','guess','which','blank','num','nosize','unit','size','little','round','big','dup','text'];
+  const card=(l,i)=>{ const v=V.find(x=>x.id===l.id), bad=l.st!=='ok', col=l.st==='ok'?'ok':l.st==='unsure'?'unsure':'none';
+    const amt=v?(l.st==='need'?'—':szTxt(vegDet(v,l.c))):'';
+    const opts=(l.opts||[]).filter(x=>V.some(v2=>v2.id===x));
+    if(l.st==='ok'&&!l.open) return `<button class="prow" style="display:flex;align-items:center;gap:8px;padding:9px 12px;margin-bottom:4px;border-left:5px solid var(--ok)" onclick="S.vp[${i}].open=true;vVegeCheck()"><span style="flex:1;min-width:0"><span class="sub">${esc(l.raw)}</span><br><b>${esc(vegName(v))}</b></span><b style="text-align:right">${esc(amt==='0'?'0 · '+t('vegZero'):amt)}</b><span class="sub">✏️</span></button>`;
+    return `<div class="item line s-${col}"><button class="x" onclick="S.vp.splice(${i},1);vVegeCheck()">✕</button>
+      <div class="raw">${esc(l.raw)}</div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px;padding-right:30px"><b style="flex:1;font-size:16px">${v?esc(vegName(v)):'❓ '+t('noneL')}</b><b style="font-size:17px;text-align:right">${esc(amt==='0'?'0 · '+t('vegZero'):amt)}</b></div>
+      ${bad?FL.filter(k=>l.f[k]).map(k=>`<div class="sub" style="color:var(--warn)">⚠️ ${t('vf_'+k)}</div>`).join(''):''}
+      ${bad&&opts.length?`<div class="chips">${opts.map(o=>`<button class="chip ${o===l.id?'on':''}" onclick="vpSet(${i},'${o}')">${o===l.id?'✓ ':''}${esc(nm(o))}</button>`).join('')}</div>`:''}
+      <div style="display:flex;gap:8px;margin-top:6px">${v?`<button class="chip other" onclick="S.vp[${i}].open=!S.vp[${i}].open;vVegeCheck()">✏️ ${t('vpAmt')}</button>`:''}<button class="chip other" onclick="vpPick(${i})">🔍 ${t('vpPick')}</button>
+        ${l.st==='unsure'?`<button class="chip on" style="flex:1;text-align:center;font-weight:700" onclick="vpDone(${i})">${t('confirmOk')}</button>`:''}</div>
+      ${v&&(l.open||l.st==='need')?vegRows(v,2,i):''}</div>`; };
+  const L0=S.vp.map((l,i)=>[l,i]), a=L0.filter(x=>!x[0].grp0), b=L0.filter(x=>x[0].grp0), bl=S.vp.filter(l=>l.st==='unsure'&&l.f.blank&&Object.keys(l.f).length===1).length;
+  $('main').innerHTML=`<h3 style="margin:4px 0 4px">${t('check')} · 🥬</h3><div class="sub" style="margin-bottom:8px">${t('vpCheckHelp')}</div>
+    ${bl>1?`<button class="btn sec" style="margin:0 0 10px" onclick="vpBlankZero()">${t('vpBlankAll').replace('{n}',bl)}</button>`:''}
+    ${a.length?`<h4 style="margin:10px 0 6px">⚠️ ${t('vpLook')} (${a.length})</h4>`+a.map(x=>card(...x)).join(''):''}
+    ${b.length?`<h4 style="margin:16px 0 6px">✓ ${t('vpGood')} (${b.length})</h4>`+b.map(x=>card(...x)).join(''):''}
+    <button class="btn sec" onclick="go('vegPaste')">‹ ${t('change')}</button><div style="height:70px"></div>`;
+  const uns=S.vp.filter(l=>l.st==='unsure').length, ok=S.vp.filter(l=>l.st==='ok').length;
+  $('bar').classList.remove('hide'); $('barCnt').textContent=uns?t('vpLeft').replace('{n}',uns):ok+' '+t('items');
+  $('barBtn').textContent=t('vpFill')+' →'; $('barBtn').disabled=!!uns||!ok; $('barBtn').onclick=vpFill; }
+function vpFill(){
+  const bad=S.vp.filter(l=>l.st==='need'); if(bad.length&&!confirm(t('vpSkip')+'\n\n'+bad.map(l=>'• '+l.raw).join('\n'))) return;
+  const add={}; S.vp.filter(l=>l.st==='ok'&&l.id).forEach(l=>{ const c=add[l.id]=add[l.id]||{s:0,m:0,l:0,n:0,t:1}; ['s','m','l','n'].forEach(k=>c[k]+=l.c[k]||0); });
+  Object.assign(S.veg,add); S.vegText=''; S.vegQ=''; S.vegNote=t('vpFilled').replace('{n}',Object.keys(add).length); go('vege'); }
 // ---------------- document scanner (auto edges via OpenCV.js, manual 4-corner fallback) ----------------
 let CV_P = null;
 function loadCV(){
